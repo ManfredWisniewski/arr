@@ -10,6 +10,30 @@ release.
 
 ## Unreleased
 
+## [0.36.0] - 2026-11-28
+
+### Added
+
+- `styleguide` page template: renders the site's own theme as a living
+  styleguide — color swatch groups, typography specimens, rendered
+  headings/text/table/list elements, plus the full component showcase.
+  A `/styleguide` page in a content repo is all a site needs.
+- Docs site (`/docs`) gains a top-level **Design** section
+  (`/docs/design/`, English + German): tokens and theming, page
+  templates, content blocks and the atom/molecule/organism component
+  reference.
+
+### Changed
+
+- Docs site (`/docs`) uses `arr_logo.svg` in the navbar and
+  `arr_logo_favicon.svg` as favicon instead of the Docusaurus default.
+- Display/heading typeface switched from Inter to Outfit everywhere the
+  wit theme applies: `make publish` font upload/override (seo-wit
+  sites), the demo-content pusher, the biti wit token source and the
+  vendored docs fonts. Inter webfont files removed.
+
+## [0.35.0] - 2026-11-28
+
 ## [0.34.0] - 2026-11-28
 
 ## [0.33.0] - 2026-11-28

@@ -29,9 +29,9 @@ code.
 | Concern | Location |
 |---|---|
 | App code (collections, hooks, frontend) | `src/` |
-| Content source of truth | the site content repositories (for example `obs-seo-witconsult`) |
+| Content source of truth | the site content repositories (for example `seo-mysite`) |
 | Design tokens / styling source | `biti/tokens` (Terrazzo → CSS) |
-| Sync CLI (`witcontent`) | `wit_pytools/payloadtools` |
+| Sync CLI (`witcontent`) | `wit_pytools/payloadtools` (included in arr as `make publish`) |
 | Deployment | `wit.docker_apps` (Ansible) |
 | This documentation | `docs/` — see [setup](./setup.md) to run it locally |
 

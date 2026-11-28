@@ -133,7 +133,7 @@ export const ComponentShowcase = ({ media, themeControls }: { media?: Media | nu
         Loading
       </Button>
       <Button disabled>Disabled</Button>
-      <Button href="/" variant="primary">
+      <Button href="#home" variant="primary">
         Link-Button
       </Button>
     </div>
@@ -146,15 +146,15 @@ export const ComponentShowcase = ({ media, themeControls }: { media?: Media | nu
       <IconButton icon="external" iconPosition="right" variant="secondary">
         Exportieren
       </IconButton>
-      <IconButton href="/elemente" icon="external">
+      <IconButton href="#elemente" icon="external">
         Weiter
       </IconButton>
     </div>
 
     <Heading level={3}>Link</Heading>
     <Paragraph>
-      <Link href="/">Internal link</Link> ·{' '}
-      <Link href="https://witconsult.de">External link</Link>
+      <Link href="#home">Internal link</Link> ·{' '}
+      <Link href="#external-link">External link</Link>
     </Paragraph>
 
     <Heading level={3}>Icon</Heading>
@@ -228,13 +228,13 @@ export const ComponentShowcase = ({ media, themeControls }: { media?: Media | nu
     <Heading level={3}>NavList</Heading>
     <NavList
       items={[
-        { children: [], label: 'Start', path: '/' },
+        { children: [], label: 'Start', path: '#start' },
         {
           children: [
-            { children: [], label: 'Unterseite', path: '/bereich/unterseite' },
+            { children: [], label: 'Unterseite', path: '#unterseite' },
           ],
           label: 'Bereich',
-          path: '/bereich',
+          path: '#bereich',
         },
       ]}
     />
@@ -268,7 +268,7 @@ export const ComponentShowcase = ({ media, themeControls }: { media?: Media | nu
     <Heading level={3}>Pill</Heading>
     <Paragraph>
       <Pill>Tag</Pill> <Pill icon="check">Verifiziert</Pill>{' '}
-      <Pill href="/elemente">Kategorie-Link</Pill>
+      <Pill href="#elemente">Kategorie-Link</Pill>
     </Paragraph>
 
     <Heading level={3}>Toggle</Heading>
@@ -360,11 +360,11 @@ export const ComponentShowcase = ({ media, themeControls }: { media?: Media | nu
     </Toast>
 
     <Heading level={3}>Pagination / Breadcrumb</Heading>
-    <Pagination current={2} hrefFor={(page) => `/seite/${page}`} total={5} />
+    <Pagination current={2} hrefFor={(page) => `#seite-${page}`} total={5} />
     <Breadcrumb
       items={[
-        { label: 'Start', path: '/' },
-        { label: 'Bereich', path: '/bereich' },
+        { label: 'Start', path: '#start' },
+        { label: 'Bereich', path: '#bereich' },
         { label: 'Unterseite' },
       ]}
     />
@@ -391,17 +391,17 @@ export const ComponentShowcase = ({ media, themeControls }: { media?: Media | nu
     <div className="page-actions">
       <Dropdown
         items={[
-          { href: '/elemente', label: 'Eintrag eins' },
-          { href: '/bereich', label: 'Eintrag zwei' },
+          { href: '#elemente', label: 'Eintrag eins' },
+          { href: '#bereich', label: 'Eintrag zwei' },
         ]}
         label="Menü öffnen"
       />
       <UserMenu
         badge="Admin"
         items={[
-          { href: '/profil', label: 'Profil' },
-          { href: '/einstellungen', label: 'Einstellungen' },
-          { href: '/logout', label: 'Abmelden' },
+          { href: '#profil', label: 'Profil' },
+          { href: '#einstellungen', label: 'Einstellungen' },
+          { href: '#logout', label: 'Abmelden' },
         ]}
         name="Max Mustermann"
         role="Redakteur"
@@ -422,7 +422,7 @@ export const ComponentShowcase = ({ media, themeControls }: { media?: Media | nu
       items={[
         {
           description: 'Karte mit IconBox, Titel, Text und Link.',
-          href: '/elemente',
+          href: '#elemente',
           icon: 'info',
           linkLabel: 'Details',
           title: 'Karte eins',
@@ -466,7 +466,7 @@ export const ComponentShowcase = ({ media, themeControls }: { media?: Media | nu
       items={[
         { label: 'SEO' },
         { icon: 'check', label: 'Verifiziert' },
-        { href: '/elemente', label: 'Kategorie' },
+        { href: '#elemente', label: 'Kategorie' },
       ]}
       label="Themen:"
     />
@@ -480,7 +480,7 @@ export const ComponentShowcase = ({ media, themeControls }: { media?: Media | nu
       />
       <ListItem
         description="Titel ist verlinkt"
-        href="/elemente"
+        href="#elemente"
         icon="external"
         title="Link-Eintrag"
       />
@@ -494,8 +494,8 @@ export const ComponentShowcase = ({ media, themeControls }: { media?: Media | nu
     <Heading level={3}>LeadSection</Heading>
     <LeadSection
       actions={[
-        { href: '/elemente', label: 'Mehr erfahren', variant: 'primary' },
-        { href: '/bereich', icon: 'external', label: 'Kontakt' },
+        { href: '#elemente', label: 'Mehr erfahren', variant: 'primary' },
+        { href: '#bereich', icon: 'external', label: 'Kontakt' },
       ]}
       badges={[{ label: 'SEO' }, { icon: 'check', label: 'Audit' }]}
       eyebrow="Leistungen"
@@ -527,12 +527,12 @@ export const ComponentShowcase = ({ media, themeControls }: { media?: Media | nu
       ]}
       rows={[
         {
-          action: <Link href="/bearbeiten">Bearbeiten</Link>,
+          action: <Link href="#bearbeiten">Bearbeiten</Link>,
           name: 'Seite A',
           status: <Badge>Aktiv</Badge>,
         },
         {
-          action: <Link href="/bearbeiten">Bearbeiten</Link>,
+          action: <Link href="#bearbeiten">Bearbeiten</Link>,
           name: 'Seite B',
           status: 'Entwurf',
         },
@@ -544,13 +544,13 @@ export const ComponentShowcase = ({ media, themeControls }: { media?: Media | nu
       sections={[
         {
           items: [
-            { children: [], label: 'Start', path: '/' },
-            { children: [], label: 'Bereich', path: '/bereich' },
+            { children: [], label: 'Start', path: '#start' },
+            { children: [], label: 'Bereich', path: '#bereich' },
           ],
           title: 'Hauptmenü',
         },
         {
-          items: [{ children: [], label: 'Einstellungen', path: '/settings' }],
+          items: [{ children: [], label: 'Einstellungen', path: '#einstellungen' }],
           title: 'Verwaltung',
         },
       ]}
@@ -558,7 +558,7 @@ export const ComponentShowcase = ({ media, themeControls }: { media?: Media | nu
 
     <Heading level={3}>DashboardWidget</Heading>
     <DashboardWidget
-      actions={<Link href="/details">Details</Link>}
+      actions={<Link href="#details">Details</Link>}
       footer="Aktualisiert vor 5 Minuten"
       title="Aufrufe"
     >
@@ -616,7 +616,7 @@ export const ComponentShowcase = ({ media, themeControls }: { media?: Media | nu
     <Heading level={3}>OnboardingStep</Heading>
     <OnboardingStep
       actions={[
-        { href: '/weiter', label: 'Weiter', variant: 'primary' },
+        { href: '#weiter', label: 'Weiter', variant: 'primary' },
         { label: 'Überspringen', variant: 'secondary' },
       ]}
       lead="Kurze Erklärung zu diesem Schritt."
@@ -629,7 +629,7 @@ export const ComponentShowcase = ({ media, themeControls }: { media?: Media | nu
     <Heading level={3}>PricingCard</Heading>
     <div className="page-actions">
       <PricingCard
-        cta={{ href: '/kontakt', label: 'Anfragen' }}
+        cta={{ href: '#kontakt', label: 'Anfragen' }}
         features={['Basis-Analyse', 'Monatsreport', 'E-Mail-Support']}
         name="Basis"
         period="/ Monat"
@@ -637,7 +637,7 @@ export const ComponentShowcase = ({ media, themeControls }: { media?: Media | nu
       />
       <PricingCard
         badge="Beliebt"
-        cta={{ href: '/kontakt', label: 'Anfragen' }}
+        cta={{ href: '#kontakt', label: 'Anfragen' }}
         features={[
           'Alles aus Basis',
           'Wöchentliches Reporting',
@@ -697,7 +697,7 @@ export const ComponentShowcase = ({ media, themeControls }: { media?: Media | nu
     <form method="get">
       <LoginForm
         lead="Melden Sie sich mit Ihrem Konto an."
-        links={[{ href: '/passwort-vergessen', label: 'Passwort vergessen?' }]}
+        links={[{ href: '#passwort-vergessen', label: 'Passwort vergessen?' }]}
       />
     </form>
 
@@ -831,7 +831,7 @@ export const ComponentShowcase = ({ media, themeControls }: { media?: Media | nu
 
     <Heading level={3}>SlideDeck (organism)</Heading>
     <SlideDeck
-      markdown={'# SlideDeck\n\n## HedgeDoc slide mode on the website\n\n- `---` next slide, `----` vertical stack\n- Pfeiltasten oder Klick zum Blättern\n\nNote: Speaker notes stay hidden.\n\n---\n\n## Markdown content\n\n**Bold**, *italic*, `code`, [links](https://witconsult.de)\n\n1. ordered\n2. lists\n\n> blockquote\n\n---\n\n## Mermaid\n\n```mermaid\ngraph LR\n  A["HedgeDoc"] --> B["markdownRaw"]\n  B --> C["SlideDeck"]\n  C --> D["reveal.js"]\n```\n\n---\n\n## HTML passthrough\n\n<div style="display:flex; gap:40px; align-items:center; text-align:left;">\n<div>\n\n- raw `<div>`/`<img>`/`<figure>`\n- inline styles work\n\n</div>\n<img src="/api/media/file/wit_logo.svg" height="80" style="border:none; box-shadow:none;">\n</div>\n'}
+      markdown={'# SlideDeck\n\n## HedgeDoc slide mode on the website\n\n- `---` next slide, `----` vertical stack\n- Pfeiltasten oder Klick zum Blättern\n\nNote: Speaker notes stay hidden.\n\n---\n\n## Markdown content\n\n**Bold**, *italic*, `code`, [links](#slide-link)\n\n1. ordered\n2. lists\n\n> blockquote\n\n---\n\n## Mermaid\n\n```mermaid\ngraph LR\n  A["HedgeDoc"] --> B["markdownRaw"]\n  B --> C["SlideDeck"]\n  C --> D["reveal.js"]\n```\n\n---\n\n## HTML passthrough\n\n<div style="display:flex; gap:40px; align-items:center; text-align:left;">\n<div>\n\n- raw `<div>`/`<img>`/`<figure>`\n- inline styles work\n\n</div>\n<img src="/api/media/file/wit_logo.svg" height="80" style="border:none; box-shadow:none;">\n</div>\n'}
       options={{
         fontScale: 0.5,
         height: 540,

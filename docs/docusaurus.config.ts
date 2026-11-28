@@ -7,7 +7,7 @@ import type * as Preset from '@docusaurus/preset-classic';
 const config: Config = {
   title: 'arr docs',
   tagline: 'Documentation for the arr Payload CMS application',
-  favicon: 'img/favicon.ico',
+  favicon: 'img/arr_logo_favicon.svg',
 
   future: {
     v4: true,
@@ -38,7 +38,6 @@ const config: Config = {
           path: 'docs',
           routeBasePath: 'dev',
           sidebarPath: './sidebars.ts',
-          editUrl: 'https://github.com/ManfredWisniewski/arr/edit/main/docs/',
         },
         blog: {
           showReadingTime: true,
@@ -46,7 +45,6 @@ const config: Config = {
             type: ['rss', 'atom'],
             xslt: true,
           },
-          editUrl: 'https://github.com/ManfredWisniewski/arr/edit/main/docs/',
           onInlineTags: 'warn',
           onInlineAuthors: 'warn',
           onUntruncatedBlogPosts: 'warn',
@@ -66,7 +64,15 @@ const config: Config = {
         path: 'docs-editor',
         routeBasePath: 'editor',
         sidebarPath: './sidebarsEditor.ts',
-        editUrl: 'https://github.com/ManfredWisniewski/arr/edit/main/docs/',
+      },
+    ],
+    [
+      '@docusaurus/plugin-content-docs',
+      {
+        id: 'design',
+        path: 'docs-design',
+        routeBasePath: 'design',
+        sidebarPath: './sidebarsDesign.ts',
       },
     ],
     [
@@ -74,7 +80,7 @@ const config: Config = {
       {
         hashed: true,
         language: ['en', 'de'],
-        docsRouteBasePath: ['/dev', '/editor'],
+        docsRouteBasePath: ['/dev', '/editor', '/design'],
         indexDocs: true,
         indexBlog: true,
         indexPages: false,
@@ -88,19 +94,30 @@ const config: Config = {
     },
     navbar: {
       title: 'arr docs',
+      logo: {
+        alt: 'arr',
+        src: 'img/arr_logo.svg',
+      },
       items: [
-        {
-          type: 'docSidebar',
-          sidebarId: 'devSidebar',
-          position: 'left',
-          label: 'Developer',
-        },
         {
           type: 'docSidebar',
           sidebarId: 'editorSidebar',
           docsPluginId: 'editor',
           position: 'left',
           label: 'Editor',
+        },
+        {
+          type: 'docSidebar',
+          sidebarId: 'designSidebar',
+          docsPluginId: 'design',
+          position: 'left',
+          label: 'Design',
+        },
+        {
+          type: 'docSidebar',
+          sidebarId: 'devSidebar',
+          position: 'left',
+          label: 'Developer',
         },
         {to: '/blog', label: 'Release-Blog', position: 'left'},
         {
@@ -120,17 +137,25 @@ const config: Config = {
     },
     footer: {
       style: 'dark',
+      logo: {
+        alt: 'WIT — a product by witconsult',
+        src: 'img/wit_logo.svg',
+        href: 'https://w1t.org',
+        target: '_blank',
+        width: 120,
+      },
       links: [
         {
           title: 'Docs',
           items: [
             {label: 'Developer', to: '/dev/intro'},
             {label: 'Editor', to: '/editor/'},
+            {label: 'Design', to: '/design/'},
             {label: 'Release-Blog', to: '/blog'},
           ],
         },
       ],
-      copyright: `Copyright © ${new Date().getFullYear()} witconsult. Built with Docusaurus.`,
+      copyright: `arr is a witconsult product. Copyright © ${new Date().getFullYear()} witconsult.`,
     },
     prism: {
       theme: prismThemes.github,

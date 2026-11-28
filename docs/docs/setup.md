@@ -46,6 +46,51 @@ lint:   npm run lint && npx markdownlint-cli2 "**/*.md"
 types:  npx payload generate:types && npx tsc
 ```
 
+## The demo/test server
+
+`scripts/test-vhost.sh` provisions the shared test/demo server in one
+idempotent run — the vhost is reset periodically, so nothing may be
+assumed preinstalled:
+
+```sh
+./scripts/test-vhost.sh
+```
+
+Requirements for the host:
+
+- a VM (or any Linux box) reachable per **SSH with key auth** —
+  non-interactive, the script does not prompt for passwords; the ssh
+  user needs enough rights to run Docker (the default target uses
+  `root`)
+- **Docker Engine with Compose v2** — missing pieces (`docker.io`,
+  `docker-compose-v2`, `curl`, `tar`) are installed automatically via
+  `apt-get`, so a Debian/Ubuntu-family VM is the path of least
+  resistance
+- nothing else: the vhost is treated as disposable — it is reset
+  periodically and the script wipes `ARR_TEST_DIR` on every run, so use
+  a dedicated VM, never a shared one
+
+Per run it:
+
+1. installs missing prerequisites on the host and replaces the checkout
+   wholesale (`ARR_TEST_DIR` is wiped — never keep state there),
+2. writes a fresh test `.env` (no local secrets are copied), resets the
+   database schema and applies migrations,
+3. runs the full integration suite and the production image smoke test
+   (including the image build),
+4. (re)starts a dev server as `arr-payload-dev` on the host's LAN
+   address, port 3000,
+5. builds the docs site and the biti theme tokens, then pushes the demo
+   content (`tests/assets/demo-content/`) and the compiled theme —
+   published, so the site is immediately browsable.
+
+The result is a populated demo instance at `http://<host>:3000` —
+homepage, blog, jobs (`/karriere`), the styleguide (`/styleguide`) and
+these docs (`/docs`) — plus the Payload admin at `/admin`.
+
+Overrides: `TEST_VHOST_SSH` (ssh target, default `root@devansible.wit`)
+and `ARR_TEST_DIR` (remote workdir, default `/opt/arr`).
+
 ## Working on this documentation
 
 The docs site lives in `docs/` with its own dependency tree:

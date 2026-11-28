@@ -11,6 +11,7 @@ whose static export is baked into the arr Docker image and served at
 |---|---|
 | `docs/` | Developer/operator docs → `/docs/dev/` |
 | `docs-editor/` | Editor docs → `/docs/editor/` |
+| `docs-design/` | Design docs → `/docs/design/` |
 | `blog/` | Release notes → `/docs/blog` |
 | `i18n/de/` | German translations |
 | `src/css/custom.css` | Infima → biti token mapping |
@@ -64,5 +65,5 @@ markdownlint. Locally:
 
 ```sh
 vale sync
-vale docs/docs docs/blog docs/docs-editor
+vale docs/docs docs/blog docs/docs-editor docs/docs-design
 ```

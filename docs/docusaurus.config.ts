@@ -155,7 +155,7 @@ const config: Config = {
           ],
         },
       ],
-      copyright: `arr is a witconsult product. Copyright © ${new Date().getFullYear()} witconsult.`,
+      copyright: `ARR is a WIT product. Copyright © ${new Date().getFullYear()} witconsult.`,
     },
     prism: {
       theme: prismThemes.github,

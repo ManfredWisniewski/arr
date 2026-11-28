@@ -10,6 +10,8 @@ release.
 
 ## Unreleased
 
+## [0.34.0] - 2026-11-28
+
 ## [0.33.0] - 2026-11-28
 
 ## [0.32.0] - 2026-11-28
@@ -566,7 +568,7 @@ release.
   route), `features` (LeadSection + CardGrid fed by the `features`
   structure doc), `contact` (TextBlock + demo form layout,
   `.contact-form` contract class)
-- Full `integrate-atomic.md` catalog fill — new atoms: `Textarea`,
+- Full atomic-design catalog fill — new atoms: `Textarea`,
   `Select`, `Label` (required marker), `Avatar` (initials fallback,
   sm/lg), `Divider` (`<hr>`), `Spacer` (sm/md/lg), `Progress`
   (`<progress>`), `Spinner`, `Skeleton` (+ `lines`), `ColorSwatch`,
@@ -588,7 +590,7 @@ release.
   `FormSection`, `LoginForm`
 - All of the above are exercised in the shared `ComponentShowcase`
   (dev `/components` route + demo `showcase` template); every catalog
-  row in `integrate-atomic.md` now maps to an implementation
+  row in the atomic-design catalog now maps to an implementation
 - Three layout templates: `pricing` (LeadSection + PricingCard grid +
   FAQ Accordion, fed by the `pricing` structure doc), `dashboard`
   (TextBlock + FilterBar + DashboardWidget grid + DataTable +

@@ -196,6 +196,11 @@ body {
   line-height: 1.5;
 }
 
+/* list text gets the same 150% line height as prose paragraphs */
+.markdown li {
+  line-height: 1.5;
+}
+
 .markdown li p {
   font-family: inherit;
 }
@@ -286,4 +291,9 @@ body {
 .navbar {
   position: sticky;
   top: 0;
+}
+
+/* sidebar spacing — user override */
+.sidebarItem__DBe {
+  margin-top: 0;
 }

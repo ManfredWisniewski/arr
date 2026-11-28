@@ -5,7 +5,7 @@ import type * as Preset from '@docusaurus/preset-classic';
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
 const config: Config = {
-  title: 'arr docs',
+  title: 'ARR docs',
   tagline: 'Documentation for the arr Payload CMS application',
   favicon: 'img/arr_logo_favicon.svg',
 
@@ -93,7 +93,7 @@ const config: Config = {
       respectPrefersColorScheme: true,
     },
     navbar: {
-      title: 'arr docs',
+      title: 'ARR docs',
       logo: {
         alt: 'arr',
         src: 'img/arr_logo.svg',

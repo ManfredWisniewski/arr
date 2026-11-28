@@ -35,6 +35,16 @@ In order:
 There are no duplicated dark-mode swatches: the site's theme toggle
 switches light/dark live on this page like everywhere else.
 
+## Fixture links
+
+Every link the template renders — the inline-link specimen, the
+showcase fixtures, breadcrumb/pagination/nav examples — is a `#`
+fragment link (`#elemente`, `#seite-2`, …). Clicking anything on the
+page never navigates away; the fragments exist only to demonstrate the
+link styles. This applies to the embedded `ComponentShowcase` too,
+including its *external link* example, which points at a fragment and
+therefore shows the link styling without actually leaving the page.
+
 ## Adding it to a site
 
 Create a markdown page in the content repository with

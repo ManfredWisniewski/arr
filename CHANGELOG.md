@@ -23,8 +23,8 @@ release.
 
 ### Changed
 
-- Docs site (`/docs`) uses the WIT logo as favicon instead of the
-  Docusaurus default.
+- Docs site (`/docs`) uses `arr_logo.svg` in the navbar and
+  `arr_logo_favicon.svg` as favicon instead of the Docusaurus default.
 - Display/heading typeface switched from Inter to Outfit everywhere the
   wit theme applies: `make publish` font upload/override (seo-wit
   sites), the demo-content pusher, the biti wit token source and the

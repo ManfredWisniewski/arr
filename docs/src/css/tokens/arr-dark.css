@@ -21,17 +21,17 @@
   --component-fill-component-fill-disabled: var(--colors-nutral-gray-strong-dark-mode-gray-strong-700);
   --component-fill-component-fill-light: var(--colors-nutral-gray-strong-dark-mode-gray-strong-800);
   --component-fill-component-fill-light-fixed: var(--colors-nutral-white-white-main);
-  --component-fill-component-fill-negative: var(--colors-feedback-negative-negative-500-main);
+  --component-fill-component-fill-negative: var(--colors-feedback-negative-negative-300);
   --component-fill-component-fill-negative-soft: var(--colors-nutral-gray-strong-dark-mode-gray-strong-900);
-  --component-fill-component-fill-positive: var(--colors-feedback-positive-positive-500-main);
+  --component-fill-component-fill-positive: var(--colors-feedback-positive-positive-300);
   --component-fill-component-fill-positive-sfot: var(--colors-nutral-gray-strong-dark-mode-gray-strong-900);
-  --component-fill-component-fill-primary: var(--colors-brand-primary-primary-500-main);
+  --component-fill-component-fill-primary: var(--colors-brand-primary-primary-200);
   --component-fill-component-fill-primary-soft: var(--colors-nutral-gray-strong-dark-mode-gray-strong-900);
-  --component-fill-component-fill-secondary: var(--colors-brand-secondary-secondary-500-main);
+  --component-fill-component-fill-secondary: var(--colors-brand-secondary-secondary-200);
   --component-fill-component-fill-secondary-soft: var(--colors-nutral-gray-strong-dark-mode-gray-strong-900);
-  --component-fill-component-fill-tertiary: var(--colors-brand-tertiary-tertiary-500-main);
+  --component-fill-component-fill-tertiary: var(--colors-brand-tertiary-tertiary-200);
   --component-fill-component-fill-tertiary-soft: var(--colors-nutral-gray-strong-dark-mode-gray-strong-900);
-  --component-fill-component-fill-warning: var(--colors-feedback-warning-warning-500-main);
+  --component-fill-component-fill-warning: var(--colors-feedback-warning-warning-300);
   --component-fill-component-fill-warning-soft: var(--colors-nutral-gray-strong-dark-mode-gray-strong-900);
   --component-fill-component-reversed: var(--colors-nutral-white-white-main);
   --component-hover-component-hover-dark: var(--colors-nutral-white-white-main);
@@ -39,39 +39,39 @@
   --component-hover-component-hover-gray: var(--colors-nutral-gray-strong-dark-mode-gray-strong-900);
   --component-hover-component-hover-light: var(--colors-nutral-gray-strong-dark-mode-gray-strong-700);
   --component-hover-component-hover-light-fixed: var(--colors-nutral-white-white-main);
-  --component-hover-component-hover-negative: var(--colors-feedback-negative-negative-600);
-  --component-hover-component-hover-negative-light: var(--colors-feedback-negative-negative-400);
+  --component-hover-component-hover-negative: var(--colors-feedback-negative-negative-300);
+  --component-hover-component-hover-negative-light: var(--colors-feedback-negative-negative-200);
   --component-hover-component-hover-negative-soft: var(--colors-feedback-negative-negative-800);
-  --component-hover-component-hover-positive: var(--colors-feedback-positive-positive-600);
-  --component-hover-component-hover-positive-light: var(--colors-feedback-positive-positive-400);
+  --component-hover-component-hover-positive: var(--colors-feedback-positive-positive-300);
+  --component-hover-component-hover-positive-light: var(--colors-feedback-positive-positive-200);
   --component-hover-component-hover-positive-soft: var(--colors-feedback-positive-positive-800);
-  --component-hover-component-hover-primary: var(--colors-brand-primary-primary-600);
-  --component-hover-component-hover-primary-light: var(--colors-brand-primary-primary-400);
+  --component-hover-component-hover-primary: var(--colors-brand-primary-primary-300);
+  --component-hover-component-hover-primary-light: var(--colors-brand-primary-primary-100);
   --component-hover-component-hover-primary-soft: var(--colors-brand-primary-primary-800);
-  --component-hover-component-hover-secondary: var(--colors-brand-secondary-secondary-600);
-  --component-hover-component-hover-secondary-light: var(--colors-brand-secondary-secondary-400);
+  --component-hover-component-hover-secondary: var(--colors-brand-secondary-secondary-300);
+  --component-hover-component-hover-secondary-light: var(--colors-brand-secondary-secondary-100);
   --component-hover-component-hover-secondary-soft: var(--colors-brand-secondary-secondary-800);
-  --component-hover-component-hover-tertiary: var(--colors-brand-tertiary-tertiary-600);
-  --component-hover-component-hover-tertiary-light: var(--colors-brand-tertiary-tertiary-400);
+  --component-hover-component-hover-tertiary: var(--colors-brand-tertiary-tertiary-300);
+  --component-hover-component-hover-tertiary-light: var(--colors-brand-tertiary-tertiary-100);
   --component-hover-component-hover-tertiary-soft: var(--colors-brand-tertiary-tertiary-800);
-  --component-hover-component-hover-warning: var(--colors-feedback-warning-warning-600);
-  --component-hover-component-hover-warning-light: var(--colors-feedback-warning-warning-400);
+  --component-hover-component-hover-warning: var(--colors-feedback-warning-warning-300);
+  --component-hover-component-hover-warning-light: var(--colors-feedback-warning-warning-200);
   --component-hover-component-hover-warning-soft: var(--colors-feedback-warning-warning-800);
   --component-stroke-component-stroke-dark: var(--colors-nutral-gray-strong-dark-mode-gray-strong-400);
   --component-stroke-component-stroke-dark-soft: var(--colors-nutral-gray-strong-dark-mode-gray-strong-400);
   --component-stroke-component-stroke-disabled: var(--colors-nutral-gray-strong-dark-mode-gray-strong-600);
   --component-stroke-component-stroke-light-fixed: var(--colors-nutral-white-white-main);
-  --component-stroke-component-stroke-negative: var(--colors-feedback-negative-negative-500-main);
+  --component-stroke-component-stroke-negative: var(--colors-feedback-negative-negative-300);
   --component-stroke-component-stroke-negative-soft: var(--colors-nutral-gray-strong-dark-mode-gray-strong-600);
-  --component-stroke-component-stroke-positive: var(--colors-feedback-positive-positive-500-main);
+  --component-stroke-component-stroke-positive: var(--colors-feedback-positive-positive-300);
   --component-stroke-component-stroke-positive-soft: var(--colors-nutral-gray-strong-dark-mode-gray-strong-600);
-  --component-stroke-component-stroke-primary: var(--colors-brand-primary-primary-500-main);
+  --component-stroke-component-stroke-primary: var(--colors-brand-primary-primary-200);
   --component-stroke-component-stroke-primary-soft: var(--colors-nutral-gray-strong-dark-mode-gray-strong-600);
-  --component-stroke-component-stroke-secondary: var(--colors-brand-secondary-secondary-500-main);
+  --component-stroke-component-stroke-secondary: var(--colors-brand-secondary-secondary-200);
   --component-stroke-component-stroke-secondary-soft: var(--colors-nutral-gray-strong-dark-mode-gray-strong-600);
-  --component-stroke-component-stroke-tertiary: var(--colors-brand-tertiary-tertiary-500-main);
+  --component-stroke-component-stroke-tertiary: var(--colors-brand-tertiary-tertiary-200);
   --component-stroke-component-stroke-tertiary-soft: var(--colors-nutral-gray-strong-dark-mode-gray-strong-600);
-  --component-stroke-component-stroke-warning: var(--colors-feedback-warning-warning-500-main);
+  --component-stroke-component-stroke-warning: var(--colors-feedback-warning-warning-300);
   --component-stroke-component-stroke-warning-soft: var(--colors-nutral-gray-strong-dark-mode-gray-strong-600);
   --component-text-component-text-dark: var(--colors-nutral-white-white-main);
   --component-text-component-text-dark-hover: var(--colors-nutral-gray-strong-dark-mode-gray-strong-50);
@@ -80,36 +80,36 @@
   --component-text-component-text-gray-hover: var(--colors-nutral-gray-strong-dark-mode-gray-strong-100);
   --component-text-component-text-light: var(--colors-nutral-gray-strong-dark-mode-gray-strong-25);
   --component-text-component-text-light-fixed: var(--colors-nutral-white-white-main);
-  --component-text-component-text-negative: var(--colors-feedback-negative-negative-500-main);
-  --component-text-component-text-negative-hover: var(--colors-feedback-negative-negative-400);
-  --component-text-component-text-positive: var(--colors-feedback-positive-positive-500-main);
-  --component-text-component-text-positive-hover: var(--colors-feedback-positive-positive-400);
-  --component-text-component-text-primary: var(--colors-brand-primary-primary-500-main);
-  --component-text-component-text-primary-hover: var(--colors-brand-primary-primary-400);
-  --component-text-component-text-secondary: var(--colors-brand-secondary-secondary-500-main);
-  --component-text-component-text-secondary-hover: var(--colors-brand-secondary-secondary-400);
-  --component-text-component-text-tertiary: var(--colors-brand-tertiary-tertiary-500-main);
-  --component-text-component-text-tertiary-hover: var(--colors-brand-tertiary-tertiary-400);
-  --component-text-component-text-warning: var(--colors-feedback-warning-warning-500-main);
-  --component-text-component-text-warning-hover: var(--colors-feedback-warning-warning-400);
+  --component-text-component-text-negative: var(--colors-feedback-negative-negative-300);
+  --component-text-component-text-negative-hover: var(--colors-feedback-negative-negative-200);
+  --component-text-component-text-positive: var(--colors-feedback-positive-positive-300);
+  --component-text-component-text-positive-hover: var(--colors-feedback-positive-positive-200);
+  --component-text-component-text-primary: var(--colors-brand-primary-primary-200);
+  --component-text-component-text-primary-hover: var(--colors-brand-primary-primary-300);
+  --component-text-component-text-secondary: var(--colors-brand-secondary-secondary-200);
+  --component-text-component-text-secondary-hover: var(--colors-brand-secondary-secondary-300);
+  --component-text-component-text-tertiary: var(--colors-brand-tertiary-tertiary-200);
+  --component-text-component-text-tertiary-hover: var(--colors-brand-tertiary-tertiary-300);
+  --component-text-component-text-warning: var(--colors-feedback-warning-warning-300);
+  --component-text-component-text-warning-hover: var(--colors-feedback-warning-warning-200);
   --icon-default-icon-dark: var(--colors-nutral-white-white-main);
   --icon-default-icon-disabled: var(--colors-nutral-gray-strong-dark-mode-gray-strong-400);
   --icon-default-icon-gray: var(--colors-nutral-gray-strong-dark-mode-gray-strong-200);
   --icon-default-icon-light-fixed: var(--colors-nutral-white-white-main);
-  --icon-default-icon-negative: var(--colors-feedback-negative-negative-500-main);
-  --icon-default-icon-positive: var(--colors-feedback-positive-positive-500-main);
-  --icon-default-icon-primary: var(--colors-brand-primary-primary-500-main);
-  --icon-default-icon-secondary: var(--colors-brand-secondary-secondary-500-main);
-  --icon-default-icon-tertiary: var(--colors-brand-tertiary-tertiary-500-main);
-  --icon-default-icon-warning: var(--colors-feedback-warning-warning-500-main);
+  --icon-default-icon-negative: var(--colors-feedback-negative-negative-300);
+  --icon-default-icon-positive: var(--colors-feedback-positive-positive-300);
+  --icon-default-icon-primary: var(--colors-brand-primary-primary-200);
+  --icon-default-icon-secondary: var(--colors-brand-secondary-secondary-200);
+  --icon-default-icon-tertiary: var(--colors-brand-tertiary-tertiary-200);
+  --icon-default-icon-warning: var(--colors-feedback-warning-warning-300);
   --icon-hover-icon-hover-dark: var(--colors-nutral-white-white-main);
   --icon-hover-icon-hover-gray: var(--colors-nutral-gray-strong-dark-mode-gray-strong-400);
-  --icon-hover-icon-hover-negative: var(--colors-feedback-negative-negative-400);
-  --icon-hover-icon-hover-positive: var(--colors-feedback-positive-positive-400);
-  --icon-hover-icon-hover-primary: var(--colors-brand-primary-primary-400);
-  --icon-hover-icon-hover-secondary: var(--colors-brand-secondary-secondary-400);
-  --icon-hover-icon-hover-tertiary: var(--colors-brand-tertiary-tertiary-400);
-  --icon-hover-icon-hover-warning: var(--colors-feedback-warning-warning-400);
+  --icon-hover-icon-hover-negative: var(--colors-feedback-negative-negative-200);
+  --icon-hover-icon-hover-positive: var(--colors-feedback-positive-positive-200);
+  --icon-hover-icon-hover-primary: var(--colors-brand-primary-primary-300);
+  --icon-hover-icon-hover-secondary: var(--colors-brand-secondary-secondary-300);
+  --icon-hover-icon-hover-tertiary: var(--colors-brand-tertiary-tertiary-300);
+  --icon-hover-icon-hover-warning: var(--colors-feedback-warning-warning-200);
   --typography-body: var(--colors-nutral-white-white-main);
   --typography-body-light: var(--colors-nutral-white-white-main);
   --typography-body-soft: var(--colors-nutral-gray-strong-dark-mode-gray-strong-100);
@@ -3054,222 +3054,4 @@ hr,
   align-items: center;
   gap: calc(var(--padding-padding-12px, 12) * 1px);
   margin-block: calc(var(--padding-padding-16px) * 1px);
-}
-
-/* --- shell rules (tokens/src/wit/shell.css) --- */
-/* wit-scoped shell rules — appended to wit-light.css / wit-dark.css
-   only (see tokens/build-append.mjs). Put theme-specific markup contract
-   classes here; shared classes stay in tokens/shell.css. */
-
-/* wit body copy runs 10% smaller than the shared sm base (16 -> 14.4px);
-   height is a fixed px token, not relative — scale it tighter at
-   0.7 (~24px on 14.4px). Elements with their own size tokens
-   (nav, headings, footer) are unaffected. */
-body {
-  font-size: calc(var(--typography-size-sm) * 0.9px);
-  line-height: calc(var(--typography-height-md) * 0.7px);
-}
-
-/* wit-space — the wit logo extruded through stacked svg layers
-   (arr/media/wit_logo.svg, viewBox 0 227 150 70, paths colored
-   #1a6ded blue / #162b3d navy). Wireframe look: both layers fill paths
-   at fill-opacity .5 with a full-opacity stroke in the face color
-   (stroke-width .4 ≈ 2.5px at 900px) plus a circle dot (r .7 ≈ 8.5px)
-   at every path vertex — front and back only, no depth stack. Each
-   vertex is a <g class="wit-space-vert"> holding two .wit-space-halo
-   rings (colored r 1.3125 stroke .25 + white r 1 stroke .4, fade in
-   on hover), the dot and an invisible r 3 hit circle. Contract markup:
-
-     <div class="wit-space">
-       <div class="wit-space-cube">
-         <svg class="wit-space-layer" viewBox="0 227 150 70">…<\/svg>
-         (×2 — children 1-2, front and back of --wit-space-depth;
-          both carry fill, stroke and the vertex circles)
-         <i class="wit-space-edge" style="left:X%;top:Y%"><u/><u/><\/i>
-         (×N — children 3+; the outline is unrolled into one long
-          strip and rods are spaced evenly by arc length (~3 svg
-          units) starting at its top-left point; left/top are the
-          viewBox fractions x/150 · (y-227)/70, background is the
-          path color. The rod cage carries the extrusion look —
-          no side fill.)
-       <\/div>
-     <\/div>
-
-   Size via `--wit-space-size` (logo width, default 900px —
-   aspect ratio 15:7); thickness via `--wit-space-depth` (default 15%
-   of size).
-
-   Cursor tilt + inertial shear: the shape does not auto-rotate — a JS
-   driver eases `--wit-space-rx` / `--wit-space-ry` (deg, ±30 max) on
-   .wit-space-cube toward the pointer position and re-derives each
-   .wit-space-layer transform as translate() + translateZ(), offsetting
-   layers by a lag vector opposing the angular velocity (symmetric shear:
-   back of the stack trails, front leads — like a pivoting solid) so the
-   extrusion leans while turning. Reference implementation: WitSpace component in
-   src/components/ui/wit/, driver snippet in tokens/build-preview.mjs.
-   Driver JS should honor prefers-reduced-motion (skip the loop). Without
-   JS the logo renders statically in its rest pose. */
-
-.wit-space {
-  --wit-space-depth: calc(var(--wit-space-size, 900px) * 0.15);
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--wit-space-size, 900px);
-  aspect-ratio: 15 / 7;
-  perspective: calc(var(--wit-space-size, 900px) * 6);
-}
-
-.wit-space-cube {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  transform-style: preserve-3d;
-  transform: rotateX(var(--wit-space-rx, -20deg)) rotateY(var(--wit-space-ry, 20deg));
-}
-
-/* faces are not hit targets: pointer-events off on the layer so the
-   back face never blocks the front face (and vice versa); only
-   .wit-space-vert groups receive hover — every vertex is reachable */
-.wit-space-vert {
-  pointer-events: all;
-}
-.wit-space-layer {
-  pointer-events: none;
-  position: absolute;
-  inset: 0;
-}
-
-/* static rest-pose offsets (no-JS fallback) — the driver rewrites each
-   layer's transform every frame */
-.wit-space-layer:nth-child(1) { transform: translateZ(calc(var(--wit-space-depth) * -0.5)); }
-.wit-space-layer:nth-child(2) { transform: translateZ(calc(var(--wit-space-depth) * 0.5)); }
-
-/* depth rods — front vertex (offset -lag) to back vertex (+lag); the
-   driver re-derives yaw/pitch/stretch each frame from the moving
-   endpoints */
-.wit-space-edge {
-  position: absolute;
-  width: var(--wit-space-depth);
-  height: calc(var(--wit-space-size, 900px) / 150 * 0.2);
-  margin-top: calc(var(--wit-space-size, 900px) / 150 * -0.1);
-  transform-origin: 0 50%;
-  transform: translateZ(calc(var(--wit-space-depth) * 0.5)) rotateY(90deg);
-  transform-style: preserve-3d;
-}
-/* two perpendicular quads per rod (cross section) — a flat quad goes
-   edge-on to the camera at certain view angles and vanishes; the twin
-   rotated 90° around the rod axis is always visible. opacity must live
-   on the quads, not the wrapper: opacity < 1 would force the wrapper's
-   transform-style flat and break the cross */
-.wit-space-edge u {
-  position: absolute;
-  inset: 0;
-  opacity: 0.2;
-}
-.wit-space-edge u + u {
-  transform: rotateX(90deg);
-}
-
-/* vertex hover halo — two rings around the vertex dot: a colored ring
-   (r 1.3125, stroke .25) and a thicker white ring inside it (r 1,
-   stroke .4), leaving a gap around the dot (r .705). Hidden at rest,
-   fades in on hover. CSS :hover can't
-   reach a vertex occluded by the other face under preserve-3d, so the
-   JS driver ALSO toggles .wit-space-vert-near: each frame it measures
-   every .wit-space-hit disc's screen rect and flags all covering the
-   pointer — every vertex is reachable, depth order doesn't matter.
-   The dot pulses (fill #fff → #C93018 → #fff over 2.4s) only while
-   its vertex is active (hovered / -near); disabled under
-   prefers-reduced-motion */
-.wit-space-halo {
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-.wit-space-vert:hover .wit-space-halo {
-  opacity: 1;
-}
-.wit-space-vert:hover .wit-space-dot {
-  /* active dot goes #C93018, pulsing between white and #C93018; the
-     halo ring keeps the path color */
-  fill: #c93018;
-  animation: wit-space-dot 2.4s ease-in-out infinite;
-}
-@keyframes wit-space-dot {
-  0%,
-  100% {
-    fill: currentColor;
-  }
-  50% {
-    fill: #c93018;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .wit-space-dot,
-  .wit-space-ov-dot {
-    animation: none;
-  }
-}
-
-/* .wit-space-overlay — plain 2D sibling of .wit-space-cube (position it
-   as the last child of .wit-space). A <g> can't be lifted out of its
-   svg layer plane (preserve-3d doesn't cross into svg), so a back-face
-   vertex's halo would render behind the front face. The driver
-   positions one .wit-space-ov per vertex at the measured screen
-   position — always on top regardless of depth. Markup the driver
-   generates:
-
-     <i class="wit-space-ov" style="transform:translate(x,y)">
-       <b class="wit-space-ov-ring"><\/b><b class="wit-space-ov-ringw"><\/b><b class="wit-space-ov-dot"><\/b>
-     <\/i>
-*/
-.wit-space-overlay {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-.wit-space-ov {
-  position: absolute;
-  left: 0;
-  top: 0;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-.wit-space-ov-ring {
-  position: absolute;
-  border-radius: 50%;
-  border-style: solid;
-  box-sizing: border-box;
-}
-.wit-space-ov-ringw {
-  position: absolute;
-  border-radius: 50%;
-  border: 0 solid #fff;
-  box-sizing: border-box;
-}
-.wit-space-ov-dot {
-  position: absolute;
-  border-radius: 50%;
-}
-/* red overlay pulses over the vertex's own color (::after can't carry
-   a per-element color, so the base background is set inline by the
-   driver and only the red layer fades) */
-.wit-space-ov-dot::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: #c93018;
-  opacity: 0;
-  animation: wit-space-ov-dot 2.4s ease-in-out infinite;
-}
-@keyframes wit-space-ov-dot {
-  0%,
-  100% {
-    opacity: 0;
-  }
-  50% {
-    opacity: 1;
-  }
 }

@@ -36,6 +36,17 @@ In dieser Reihenfolge:
 Es gibt keine duplizierten Dark-Mode-Swatches: der Theme-Toggle der
 Site schaltet auf dieser Seite wie überall live zwischen hell/dunkel um.
 
+## Fixture-Links
+
+Jeder Link, den das Template rendert — das Inline-Link-Schriftmuster,
+die Showcase-Fixtures, Breadcrumb-/Pagination-/Nav-Beispiele — ist ein
+`#`-Fragment-Link (`#elemente`, `#seite-2`, …). Kein Klick auf der
+Seite führt weg; die Fragmente existieren nur, um die Link-Styles zu
+demonstrieren. Das gilt auch für die eingebettete `ComponentShowcase`,
+einschließlich ihres *External-Link*-Beispiels, das auf ein Fragment
+zeigt und damit den Link-Style zeigt, ohne die Seite tatsächlich zu
+verlassen.
+
 ## In eine Site einbinden
 
 Markdown-Seite im Content-Repository anlegen, mit

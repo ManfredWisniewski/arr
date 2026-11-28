@@ -8,7 +8,7 @@ sidebar_position: 3
 
 Design-Tokens liegen im `biti`-Submodule als DTCG-Quellen
 (`$value`, `$type`, `$description`) unter `biti/tokens/src/<theme>/`.
-Vorhandene Themes: `arr`, `manni`, `trurl`, `wit`, `wuttke`.
+Öffentliche Themes: `arr` und `wit` (weitere Themes existieren für den internen Gebrauch).
 
 Zwei Ebenen (per `+wit/design/bestpractices/design-tokens.md`):
 
@@ -49,8 +49,8 @@ make theme SITE=witconsult.de   # THEME kommt aus sites/<site>/site.mk (Default:
 
 - `theme:` führt zuerst `tokens` aus, dann
   `payloadtools theme --css-light …/<theme>-light.css --css-dark …/<theme>-dark.css $(FONT_ARGS)`.
-- Theme pro Site: `sites/<site>/site.mk` setzt `THEME` (z. B.
-  `sites/manni.info/site.mk` → `manni`).
+- Theme pro Site: `sites/<site>/site.mk` kann `THEME` überschreiben;
+  der Default ist `wit`.
 - Fonts: `FONT_ARGS_<theme>` lädt jede passende Datei in
   `biti/assets/<theme>/fonts/` per `--font "Family=glob"` hoch;
   `FONT_VARS_<theme>` übergibt `--font-var`-Overrides, die die

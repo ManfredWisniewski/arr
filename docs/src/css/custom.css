@@ -1,7 +1,7 @@
 /**
  * biti-token branding for the docs site (FR-010).
  *
- * tokens/wit-light.css and tokens/wit-dark.css are a vendored snapshot
+ * tokens/arr-light.css and tokens/arr-dark.css are a vendored snapshot
  * of the biti/tokens build (Terrazzo) — refresh with `npm run tokens`
  * when biti tokens change. The dark file already scopes to
  * [data-theme="dark"], which is the attribute Docusaurus toggles.
@@ -14,8 +14,16 @@
  * invent values here (constitution P5).
  */
 
-@import './tokens/wit-light.css';
-@import './tokens/wit-dark.css';
+@import './tokens/arr-light.css';
+@import './tokens/arr-dark.css';
+
+/* Color values come from the arr theme, but the docs keep the wit
+   typefaces — arr tokens set everything to Roboto. */
+:root {
+  --typography-typeface-change-font-here-body: 'Roboto Serif';
+  --typography-typeface-change-font-here-display: 'Outfit';
+  --typography-typeface-change-font-here-heading: 'Outfit';
+}
 
 @font-face {
   font-display: swap;
@@ -199,4 +207,23 @@
 .avatar__subtitle {
   font-family: 'Roboto', sans-serif;
   font-weight: 400;
+}
+
+/* arr logo: the SVG's intrinsic size is in mm (~567×265px) — constrain it
+   to the navbar, wide wordmark aspect preserved. */
+.navbar__logo {
+  height: auto;
+  margin-right: 3rem;
+}
+
+.navbar__logo img {
+  display: block;
+  width: auto;
+  height: 40px;
+}
+
+/* Sticky top navigation — keep the menu visible while scrolling. */
+.navbar {
+  position: sticky;
+  top: 0;
 }

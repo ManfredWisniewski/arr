@@ -3,7 +3,7 @@
 // The theme CSS and the wit webfonts are committed — the image build
 // never touches the biti submodule. Run this when biti/tokens change to
 // update the docs branding: it builds the DTCG tokens (Terrazzo) and
-// copies the generated wit theme CSS plus the Outfit/Roboto Serif woff2
+// copies the generated arr theme CSS plus the Outfit/Roboto Serif woff2
 // files over the vendored snapshot.
 
 import {execFileSync} from 'node:child_process';
@@ -28,7 +28,7 @@ if (!existsSync(join(tokensDir, 'node_modules'))) {
 execFileSync('npm', ['run', 'build'], {cwd: tokensDir, stdio: 'inherit', shell: process.platform === 'win32'});
 
 mkdirSync(outDir, {recursive: true});
-for (const file of ['wit-light.css', 'wit-dark.css']) {
+for (const file of ['arr-light.css', 'arr-dark.css']) {
   cpSync(join(builtDir, file), join(outDir, file));
 }
 

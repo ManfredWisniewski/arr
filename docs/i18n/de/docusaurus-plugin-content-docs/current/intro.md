@@ -32,9 +32,9 @@ site-spezifisches Styling und Inhalte sind **Daten**, nicht Code.
 | Thema | Ort |
 |---|---|
 | App-Code (Collections, Hooks, Frontend) | `src/` |
-| Inhaltsquelle (Source of Truth) | die Site-Content-Repositories (z. B. `obs-seo-witconsult`) |
+| Inhaltsquelle (Source of Truth) | die Site-Content-Repositories (z. B. `seo-mysite`) |
 | Design-Tokens / Styling-Quelle | `biti/tokens` (Terrazzo → CSS) |
-| Sync-CLI (`witcontent`) | `wit_pytools/payloadtools` |
+| Sync-CLI (`witcontent`) | `wit_pytools/payloadtools` (in arr enthalten als `make publish`) |
 | Deployment | `wit.docker_apps` (Ansible) |
 | Diese Dokumentation | `docs/` — siehe [Setup](./setup.md) für den lokalen Betrieb |
 

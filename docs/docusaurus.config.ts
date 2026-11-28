@@ -7,7 +7,7 @@ import type * as Preset from '@docusaurus/preset-classic';
 const config: Config = {
   title: 'arr docs',
   tagline: 'Documentation for the arr Payload CMS application',
-  favicon: 'img/favicon.ico',
+  favicon: 'img/wit_logo.svg',
 
   future: {
     v4: true,
@@ -70,11 +70,21 @@ const config: Config = {
       },
     ],
     [
+      '@docusaurus/plugin-content-docs',
+      {
+        id: 'design',
+        path: 'docs-design',
+        routeBasePath: 'design',
+        sidebarPath: './sidebarsDesign.ts',
+        editUrl: 'https://github.com/ManfredWisniewski/arr/edit/main/docs/',
+      },
+    ],
+    [
       require.resolve('@easyops-cn/docusaurus-search-local'),
       {
         hashed: true,
         language: ['en', 'de'],
-        docsRouteBasePath: ['/dev', '/editor'],
+        docsRouteBasePath: ['/dev', '/editor', '/design'],
         indexDocs: true,
         indexBlog: true,
         indexPages: false,
@@ -102,6 +112,13 @@ const config: Config = {
           position: 'left',
           label: 'Editor',
         },
+        {
+          type: 'docSidebar',
+          sidebarId: 'designSidebar',
+          docsPluginId: 'design',
+          position: 'left',
+          label: 'Design',
+        },
         {to: '/blog', label: 'Release-Blog', position: 'left'},
         {
           type: 'docsVersionDropdown',
@@ -126,6 +143,7 @@ const config: Config = {
           items: [
             {label: 'Developer', to: '/dev/intro'},
             {label: 'Editor', to: '/editor/'},
+            {label: 'Design', to: '/design/'},
             {label: 'Release-Blog', to: '/blog'},
           ],
         },

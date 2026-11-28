@@ -38,14 +38,14 @@ FONT_VARS_arr := \
 	--font-var "typography-typeface-change-font-here-heading=Gentium Book Basic"
 
 FONT_ARGS_wit := \
-	$(call font_arg,Inter,inter-v*.woff2) \
+	$(call font_arg,Outfit,outfit-v*.woff2) \
 	$(call font_arg,Inter Tight,inter-tight-*.woff2) \
 	$(call font_arg,Roboto,roboto-*.woff2) \
 	$(call font_arg,Roboto Serif,roboto-serif-*.woff2)
 FONT_VARS_wit := \
 	--font-var "typography-typeface-change-font-here-body=Roboto Serif" \
-	--font-var "typography-typeface-change-font-here-display=Inter" \
-	--font-var "typography-typeface-change-font-here-heading=Inter"
+	--font-var "typography-typeface-change-font-here-display=Outfit" \
+	--font-var "typography-typeface-change-font-here-heading=Outfit"
 
 FONT_ARGS := $(FONT_ARGS_$(THEME)) $(FONT_VARS_$(THEME))
 

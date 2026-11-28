@@ -86,7 +86,10 @@ $SSH "$VHOST" "cd '$REMOTE_DIR' \
      done \
   && curl -sf http://127.0.0.1:3000/api/health >/dev/null"
 
-step "Building biti arr theme tokens"
+step "Building the docs site (public/docs/ is image-only, dev serves source)"
+$SSH "$VHOST" "docker exec -w /app arr-payload-dev sh -c 'npm --prefix docs ci --legacy-peer-deps --ignore-scripts && npm run docs:build'"
+
+step "Building biti wit theme tokens"
 $SSH "$VHOST" "docker exec -w /app arr-payload-dev sh -c 'npm --prefix biti/tokens ci && npm --prefix biti/tokens run preview'"
 
 step "Pushing demo content and the compiled theme (published)"

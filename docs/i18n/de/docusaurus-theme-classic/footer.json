@@ -7,6 +7,10 @@
     "description": "The label of footer link with label=Developer linking to /dev/intro",
     "message": "Entwickler"
   },
+  "link.item.label.Design": {
+    "description": "The label of footer link with label=Design linking to /design/",
+    "message": "Design"
+  },
   "link.item.label.Editor": {
     "description": "The label of footer link with label=Editor linking to /editor/",
     "message": "Redaktion"

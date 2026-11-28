@@ -3,6 +3,10 @@
     "description": "Navbar item with label Developer",
     "message": "Entwickler"
   },
+  "item.label.Design": {
+    "description": "Navbar item with label Design",
+    "message": "Design"
+  },
   "item.label.Editor": {
     "description": "Navbar item with label Editor",
     "message": "Redaktion"

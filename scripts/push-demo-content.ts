@@ -262,7 +262,7 @@ for (const file of listFiles(path.join(ROOT, '+structure'), /\.yml$/)) {
 const siteFile = path.join(ROOT, 'site.yml')
 const site = yaml.load(readFileSync(siteFile, 'utf8')) as Record<string, unknown>
 const fontFamilies = [
-  { family: 'Inter', prefix: 'inter-v' },
+  { family: 'Outfit', prefix: 'outfit-v' },
   { family: 'Inter Tight', prefix: 'inter-tight-' },
   { family: 'Roboto', prefix: 'roboto-v' },
   { family: 'Roboto Serif', prefix: 'roboto-serif-' },
@@ -295,7 +295,7 @@ const cssDark = readFileSync(
   'utf8',
 )
 const fontVariables =
-  ":root{--typography-typeface-change-font-here-body:'Roboto Serif';--typography-typeface-change-font-here-display:'Inter';--typography-typeface-change-font-here-heading:'Inter'}"
+  ":root{--typography-typeface-change-font-here-body:'Roboto Serif';--typography-typeface-change-font-here-display:'Outfit';--typography-typeface-change-font-here-heading:'Outfit'}"
 const theme: Record<string, unknown> = {
   cssDark,
   cssLight: `${cssLight}\n${fontRules.join('\n')}\n${fontVariables}`,

@@ -15,7 +15,7 @@ types:  npx payload generate:types && npx tsc
 
 ### A01 Repository structure
 
-- `README.md`, `AGENTS.md`, `TASKS.md`, `+intent/{intent,decisions,tests}.md`, `.gitignore` and `.markdownlint-cli2.jsonc` exist at the root.
+- `README.md`, `AGENTS.md`, `+team/+tasks/README.md`, `+team/+tasks/backlog.md`, `+intent/{intent,tests}.md`, `knowledge/{README,decisions}.md`, `structure/README.md`, `.gitignore`, `.markdownlint-cli2.jsonc`, `.env.example` and `skills-lock.json` exist; `python scripts/check-repo-structure.py . --skills-check` reports `structure ok`.
 - The branches and submodules required by `+wit/common/conventions/repo-setup.md` exist.
 
 ### A02 Content sync contract

@@ -36,7 +36,6 @@ work.
 | `structure/` | repo-owned taxonomies and structuring artifacts |
 | `biti/` | submodule — theme tokens, fonts and design assets |
 | `wit_pytools/` | submodule — `payloadtools` content/theme sync |
-| `common/` | fallback copy of `repo-inventory.json`, read only when `+wit` is not checked out |
 
 ## What the app provides
 

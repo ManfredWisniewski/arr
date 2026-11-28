@@ -10,6 +10,8 @@ release.
 
 ## Unreleased
 
+## [0.36.0] - 2026-11-28
+
 ### Added
 
 - `styleguide` page template: renders the site's own theme as a living

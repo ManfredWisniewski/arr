@@ -4,7 +4,7 @@ The Payload CMS application for witconsult.de — a site-agnostic image deployed
 through the `wit.docker_apps` Ansible role. Supersedes
 `github.com/ManfredWisniewski/docker-payload` as the app-code repository.
 
-Design: `+wit/plans/payload/2026-09-29_plan-payload-website.md` —
+Design: `+wit/development/plans/payload/2026-09-29_plan-payload-website.md` —
 intent and boundaries: `+intent/intent.md`.
 
 Before making changes, read the shared WIT development guidance in
@@ -16,9 +16,27 @@ work.
 
 ## AI folders
 
-- `/+intent` — intent, decision records, test strategy
+- `/+intent` — intent and acceptance criteria (`intent.md`, `tests.md`)
+- `/knowledge` — durable knowledge and decision records (`decisions.md`)
 - `/+wit` — shared WIT knowledge base (conventions, templates, repo
   scripts); development guidance lives in `+wit/development/`
+- `+wit/agents/` — rules all AI agents follow + shared agent skills (part of `+wit`)
+
+## Contents
+
+| Path | Purpose |
+|------|---------|
+| `+team/+tasks/` | task files — `backlog.md` plus one `<persona>.md` per agent or person |
+| `src/` | Payload config, collections, globals, hooks and the Next.js frontend |
+| `tests/` | integration (`int/`), end-to-end (`e2e/`) and image tests |
+| `scripts/` | build, publish, seed and migration scripts; WIT-managed repo scripts |
+| `docs/` | Docusaurus documentation site, baked into the image at `/docs/` |
+| `public/` | static assets served by Next.js |
+| `sites/` | per-site publish settings (`<domain>/site.mk`) |
+| `structure/` | repo-owned taxonomies and structuring artifacts |
+| `biti/` | submodule — theme tokens, fonts and design assets |
+| `wit_pytools/` | submodule — `payloadtools` content/theme sync |
+| `common/` | fallback copy of `repo-inventory.json`, read only when `+wit` is not checked out |
 
 ## What the app provides
 

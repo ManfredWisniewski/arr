@@ -1,6 +1,6 @@
 # Decision records — `arr`
 
-*Session date: `2026-09-30`. Format per `+wit-common/conventions/decisions.md`; requirement levels per `+wit-common/conventions/requirement-levels.md`.*
+*Session date: `2026-09-30`. Format per `+wit/common/conventions/decisions.md`; requirement levels per `+wit/common/specifications.md`.*
 
 ## Template source
 
@@ -17,7 +17,7 @@
 
 ## Review gate
 
-- **D04 External communication passes a human review gate** (WIT convention: external sends need approval — `+wit-common/taxonomies/communication-channels.md`; alternatives: the bot publishes directly; a later `--publish` batch). All synced content arrives as draft via `?draft=true`; only `editor` users may set `_status: 'published'`, enforced server-side, not by convention. Publish state is the only data the content repo does not own.
+- **D04 External communication passes a human review gate** (WIT convention: external sends need approval — `+wit/taxonomies/communication-channels.md`; alternatives: the bot publishes directly; a later `--publish` batch). All synced content arrives as draft via `?draft=true`; only `editor` users may set `_status: 'published'`, enforced server-side, not by convention. Publish state is the only data the content repo does not own.
 
 ## Site structure
 

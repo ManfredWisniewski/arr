@@ -9,7 +9,7 @@ supersedes `github.com/ManfredWisniewski/docker-payload` as the app-code
 repository.
 
 Governing design document:
-`+wit-wiki/plans/payload/2026-09-29_plan-payload-website.md`. Deployment
+`+wit/development/plans/payload/2026-09-29_plan-payload-website.md`. Deployment
 requirements: `wit.docker_apps/+intent/app-payload.md`.
 
 State:

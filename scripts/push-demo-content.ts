@@ -262,6 +262,8 @@ for (const file of listFiles(path.join(ROOT, '+structure'), /\.yml$/)) {
 const siteFile = path.join(ROOT, 'site.yml')
 const site = yaml.load(readFileSync(siteFile, 'utf8')) as Record<string, unknown>
 const fontFamilies = [
+  { family: 'IBM Plex Sans', prefix: 'ibm-plex-sans-' },
+  { family: 'IBM Plex Serif', prefix: 'ibm-plex-serif-' },
   { family: 'Outfit', prefix: 'outfit-v' },
   { family: 'Inter Tight', prefix: 'inter-tight-' },
   { family: 'Roboto', prefix: 'roboto-v' },
@@ -294,11 +296,15 @@ const cssDark = readFileSync(
   path.join(REPO_ROOT, 'biti/tokens/build/css/wit-dark.css'),
   'utf8',
 )
+// serif paragraphs at 150% line height (demo theme)
+const pOverride =
+  "body{font-weight:300}p{font-family:'IBM Plex Serif',serif;font-weight:400;line-height:1.5}li p{font-family:inherit}"
 const fontVariables =
-  ":root{--typography-typeface-change-font-here-body:'Roboto Serif';--typography-typeface-change-font-here-display:'Outfit';--typography-typeface-change-font-here-heading:'Outfit'}"
+  ":root{--typography-typeface-change-font-here-body:'IBM Plex Sans';--typography-typeface-change-font-here-display:'Outfit';--typography-typeface-change-font-here-heading:'Outfit'}"
 const theme: Record<string, unknown> = {
   cssDark,
-  cssLight: `${cssLight}\n${fontRules.join('\n')}\n${fontVariables}`,
+  cssLight: `${cssLight}\n${fontRules.join('\n')}\n${fontVariables}
+${pOverride}`,
   meta: { siteName: site.site_name, lang: site.lang },
 }
 for (const field of ['logo', 'favicon'] as const) {

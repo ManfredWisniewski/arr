@@ -4,7 +4,8 @@
 
 ## Template source
 
-- **D01 Initialised as a `<type>` project with `+wit-common/scripts/init-repo`** from the `+wit-wiki` templates (revision `<commit>`, `<YYYY-MM-DD>`). The copied files are point-in-time and owned by this project (wit-templates D03).
+- **D01 Initialised as a `development` project from the `+wit-wiki` templates** (init commit `812f4a1`, `2026-09-29`; pins `+wit-wiki` `e51e025`, `+wit-dev` `4b72ba5`, `+wit-common` `a0e89a1`). The copied files are point-in-time and owned by this project (wit-templates D03).
+  - *2026-11-28 amendment*: `+wit-wiki`/`+wit-dev` are folded into `+wit` (wit-common D08); managed files were reconciled from `+wit/common/templates/common/` at `+wit` `8352366` via `scripts/update-from-templates.ps1`.
 
 ## Repository branching model
 
@@ -51,6 +52,10 @@
 
 - **D11 Analytics ids are site config on the `theme` global (`tracking` group), pushed from `site.yml` `tracking:`** (alternatives: a dedicated `site` global — duplicates the site-config role `theme` already serves for siteName/logo/favicon; a `structures` doc — works but bypasses the established site.yml → theme contract; env vars — would bake per-site ids into deployment config). The frontend injects `gtag.js` only when `tracking.google` validates as a tag id; a consent layer (TDDDG/DSGVO) is deliberately not part of the mechanism — whether and when tracking loads is a per-site owner decision. Reason: owner decision — one config channel for all per-site ids, extensible to further providers as `tracking.<vendor>` keys.
 - **D12 Consent gating uses `vanilla-cookieconsent` v3 with a hard opt-in gate** (alternatives: Klaro — SCSS-compile-time theming, slower maintenance; tarteaucitron — strong iframe placeholders and service catalog but script-tag-era integration and CSS-file theming; Google Consent Mode v2 — the tag transmits before consent, contested under TDDDG). The banner renders only when at least one consent-gated service is configured (`tracking.google` in v1); "Cookie-Einstellungen" is auto-appended to the footer; texts ship bundled `de`/`en` in the image (per-site `consent.texts.*` overrides deferred); `cc_cookie` keeps the 182-day default at root path; withdrawing consent reloads the page. Config rides the `site.yml` `consent:` → `theme.consent` pipeline like `tracking:` (D11); a server-side consent record is deliberately parked until legally required. Reason: owner decision 2026-11-10 — vanilla config object plus CSS-variable theming matches the contract-class/token model, and the hard gate is the defensible TDDDG reading. Plan: `+wit/development/plans/consent/2026-11-10_plan-cookie-consent.md`.
+
+## Structure
+
+- **D10 `arr` keeps no repo-owned taxonomies** (alternatives: adopt `+wit/taxonomies/seo-site-structure.md` here; define a page-type taxonomy in `structure/taxonomies/`). Content and its classification live in the content repositories (`obs-seo-witconsult`), where `seo-site-structure.md` applies; `arr` only renders by `pages.template` (D07). `structure/taxonomies/` holds the template only.
 
 ## Backlog (not decided, parked)
 

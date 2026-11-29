@@ -49,19 +49,21 @@ make theme SITE=witconsult.de   # THEME comes from sites/<site>/site.mk (default
   `payloadtools theme --css-light …/<theme>-light.css --css-dark …/<theme>-dark.css $(FONT_ARGS)`.
 - Per-site theme: `sites/<site>/site.mk` can override `THEME`; the
   default is `wit`.
-- Fonts: `FONT_ARGS_<theme>` uploads every matching file in
-  `biti/assets/<theme>/fonts/` via `--font "Family=glob"`;
-  `FONT_VARS_<theme>` passes `--font-var` overrides binding the token
-  typefaces (`…-body`, `…-display`, `…-heading`). The `wit` theme's
-  tokens set **Outfit** for display/heading and **Roboto Serif** for
-  body (Roboto also uploaded); `arr` uses
-  Open Sans + Gentium Book Basic.
+- Fonts: `FONT_ARGS_<theme>` uploads every matching file from the
+  seo-wit font assets via `--font "Family=glob"` — the shared
+  `assets/fonts/` directory for the wit-theme sites and the site-local
+  copy for `manni.info`. `FONT_VARS_<theme>` passes `--font-var`
+  overrides binding the token typefaces (`…-body`, `…-display`,
+  `…-heading`). The `wit` and `manni` themes set **Outfit** for
+  display/heading and **IBM Plex Sans** for body; their shell CSS sets
+  standard paragraphs in **IBM Plex Serif**. `arr` uses Open Sans +
+  Gentium Book Basic.
 
 The docs site vendors its own copy of the wit webfonts:
 `npm --prefix docs run tokens` copies the font files into
 `docs/src/css/fonts/` and refreshes the vendored token snapshot in
 `docs/src/css/tokens/` — the docs site therefore uses the same
-Outfit/Roboto Serif faces as the published `wit` theme.
+Outfit/IBM Plex faces as the published `wit` theme.
 
 ## The `theme` global
 

@@ -25,6 +25,9 @@ FROM base AS docs-builder
 WORKDIR /app
 COPY docs/package.json docs/package-lock.json docs/
 RUN cd docs && npm ci --legacy-peer-deps --ignore-scripts
+# The root package.json carries the arr version shown on the docs landing
+# page (read by docs/docusaurus.config.ts at build time).
+COPY package.json package.json
 COPY docs docs
 RUN cd docs && npm run build
 

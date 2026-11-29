@@ -13,7 +13,8 @@ export default function Home(): ReactNode {
         <p>{siteConfig.tagline}</p>
         <p>
           This documentation ships inside the arr image — it always matches
-          the version you are running.
+          the version you are running. This is arr{' '}
+          <strong>v{siteConfig.customFields?.arrVersion as string}</strong>.
         </p>
         <ul>
           <li>

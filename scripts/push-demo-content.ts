@@ -295,22 +295,12 @@ const cssDark = readFileSync(
   path.join(REPO_ROOT, 'biti/tokens/build/css/wit-dark.css'),
   'utf8',
 )
-// the demo deviates from the wit token default (Roboto Serif body):
-// IBM Plex Sans body, Plex Serif paragraphs — patched into the token
-// CSS in place, so the served stylesheet has a single definition
-const cssLightPatched = cssLight.replace(
-  '--typography-typeface-change-font-here-body: Roboto Serif',
-  "--typography-typeface-change-font-here-body: 'IBM Plex Sans'",
-)
-if (!cssLightPatched.includes("'IBM Plex Sans'")) {
-  throw new Error('wit-light.css body typeface default not found — token source changed?')
-}
-// serif paragraphs at 150% line height (demo theme)
-const pOverride =
-  "body{font-weight:300}p{font-family:'IBM Plex Serif',serif;font-weight:400;line-height:1.5}li p{font-family:inherit}li{line-height:1.5}"
+// the wit token build already carries the demo typography (Plex Sans
+// body, Plex Serif paragraphs); only the uploaded font-face rules are
+// appended here
 const theme: Record<string, unknown> = {
   cssDark,
-  cssLight: `${cssLightPatched}\n${fontRules.join('\n')}\n${pOverride}`,
+  cssLight: `${cssLight}\n${fontRules.join('\n')}`,
   meta: { siteName: site.site_name, lang: site.lang },
 }
 for (const field of ['logo', 'favicon'] as const) {

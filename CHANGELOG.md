@@ -10,6 +10,12 @@ release.
 
 ## Unreleased
 
+### Added
+
+- Docs landing page (`/docs`) shows the arr version it shipped with, read
+  from the root `package.json` at docs build time — the visible version
+  always matches the running image.
+
 ## [0.38.0] - 2026-11-28
 
 ## [0.37.0] - 2026-11-28

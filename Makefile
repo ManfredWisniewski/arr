@@ -11,11 +11,12 @@ SITES ?= w1t.org w1s.org witsolutions.de witconsult.de manni.info
 -include sites/$(SITE)/site.mk
 export PAYLOAD_BASE_URL PAYLOAD_API_KEY
 
-CONTENT_REPO ?= P:/clients/seo-wit/$(SITE)
+CONTENT_ROOT ?= P:/clients/seo-wit
+CONTENT_REPO ?= $(CONTENT_ROOT)/$(SITE)
 THEME ?= wit
 BITI_DIR ?= biti
 CSS_DIR ?= $(BITI_DIR)/tokens/build/css
-FONT_DIR ?= $(BITI_DIR)/assets/$(THEME)/fonts
+FONT_DIR ?= $(if $(filter manni.info,$(SITE)),$(CONTENT_REPO)/assets/fonts,$(CONTENT_ROOT)/assets/fonts)
 
 PT := python -m wit_pytools.payloadtools
 
@@ -37,16 +38,12 @@ FONT_VARS_arr := \
 	--font-var "typography-typeface-change-font-here-display=Gentium Book Basic" \
 	--font-var "typography-typeface-change-font-here-heading=Gentium Book Basic"
 
-FONT_ARGS_wit := \
-	$(call font_arg,Outfit,outfit-v*.woff2) \
-	$(call font_arg,Inter Tight,inter-tight-*.woff2) \
-	$(call font_arg,Roboto,roboto-*.woff2) \
-	$(call font_arg,Roboto Serif,roboto-serif-*.woff2)
-FONT_VARS_wit := \
-	--font-var "typography-typeface-change-font-here-body=Roboto Serif" \
-	--font-var "typography-typeface-change-font-here-display=Outfit" \
-	--font-var "typography-typeface-change-font-here-heading=Outfit"
-
+FONT_ARGS_plex := \
+	$(call font_arg,IBM Plex Sans,ibm-plex-sans-*.woff2) \
+	$(call font_arg,IBM Plex Serif,ibm-plex-serif-*.woff2) \
+	$(call font_arg,Outfit,outfit-v*.woff2)
+FONT_ARGS_wit := $(FONT_ARGS_plex)
+FONT_ARGS_manni := $(FONT_ARGS_plex)
 FONT_ARGS := $(FONT_ARGS_$(THEME)) $(FONT_VARS_$(THEME))
 
 .PHONY: publish publish-site publish-local dev preflight tokens theme site sync biti-ports biti-port

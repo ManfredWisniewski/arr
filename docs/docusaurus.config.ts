@@ -1,13 +1,45 @@
+import {readFileSync} from 'node:fs';
+import {join} from 'node:path';
 import {themes as prismThemes} from 'prism-react-renderer';
 import type {Config} from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 
 // This runs in Node.js - Don't use client-side code here (browser APIs, JSX...)
 
+// The arr version is the version of the root package.json, bumped and tagged
+// by .github/workflows/version-bump.yml on every push to main. Reading it at
+// docs build time keeps the version shown on the docs landing page in sync
+// with the image the docs ship in. In the image build the root package.json
+// is copied into the docs-builder stage (see Dockerfile).
+function readArrVersion(): string {
+  if (process.env.ARR_VERSION) {
+    return process.env.ARR_VERSION;
+  }
+  for (const base of [__dirname, process.cwd()]) {
+    try {
+      const pkg = JSON.parse(
+        readFileSync(join(base, '..', 'package.json'), 'utf8'),
+      ) as {version?: string};
+      if (pkg.version) {
+        return pkg.version;
+      }
+    } catch {
+      // try the next candidate
+    }
+  }
+  return 'dev';
+}
+
+const arrVersion = readArrVersion();
+
 const config: Config = {
   title: 'ARR docs',
   tagline: 'Documentation for the arr Payload CMS application',
   favicon: 'img/arr_logo_favicon.svg',
+
+  customFields: {
+    arrVersion,
+  },
 
   future: {
     v4: true,

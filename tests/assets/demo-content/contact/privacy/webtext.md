@@ -1,7 +1,7 @@
 ---
 template: default
-meta_title: Privacy — arr Demo
-meta_description: Privacy notice of the arr demo site.
+meta_title: Privacy — ARR Demo
+meta_description: Privacy notice of the ARR demo site.
 ---
 
 # Privacy

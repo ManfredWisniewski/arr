@@ -1,7 +1,7 @@
 ---
 title: Workflows — how work moves through the demo site
 description: Demo page describing the content pipeline — markdown source, REST push, derived read model, draft review and publish.
-meta_title: Workflows — arr Demo
+meta_title: Workflows — ARR Demo
 ---
 
 How a piece of text becomes a page on this site.

@@ -1,8 +1,9 @@
 # Site configuration pushed to the Payload `theme` global.
-# Paths are relative to this file. Images are hotlinked to w1t.org —
-# no media files are duplicated in this repository.
-site_name: arr Demo
-logo: https://w1t.org/media/wit_logo.svg
-logo_alt: arr Demo
-favicon: https://w1t.org/media/wit_logo.svg
+# Paths are relative to this file. Content images are hotlinked to
+# w1t.org; the ARR branding assets live in assets/branding/.
+site_name: ARR Demo
+logo: assets/branding/arr_logo.svg
+logo_alt: ARR Demo
+favicon: assets/branding/arr_logo_favicon.svg
+favicon_alt: ARR Demo icon
 lang: en

@@ -1,7 +1,7 @@
 ---
 title: Manfred — the human in the loop
 description: Demo profile page — the developer behind the demo content, the stack, and how the agent crew is run.
-meta_title: Manfred — arr Demo
+meta_title: Manfred — ARR Demo
 ---
 
 Owner of WIT. Writes code, reviews everything the agents produce, makes

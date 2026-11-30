@@ -89,7 +89,7 @@ $SSH "$VHOST" "cd '$REMOTE_DIR' \
 step "Building the docs site (public/docs/ is image-only, dev serves source)"
 $SSH "$VHOST" "docker exec -w /app arr-payload-dev sh -c 'npm --prefix docs ci --legacy-peer-deps --ignore-scripts && npm run docs:build'"
 
-step "Building biti wit theme tokens"
+step "Building biti arr theme tokens"
 $SSH "$VHOST" "docker exec -w /app arr-payload-dev sh -c 'npm --prefix biti/tokens ci && npm --prefix biti/tokens run preview'"
 
 step "Pushing demo content and the compiled theme (published)"

@@ -31,7 +31,7 @@ code.
 | App code (collections, hooks, frontend) | `src/` |
 | Content source of truth | the site content repositories (for example `seo-mysite`) |
 | Design tokens / styling source | `biti/tokens` (Terrazzo → CSS) |
-| Sync CLI (`witcontent`) | `wit_pytools/payloadtools` (included in arr as `make publish`) |
+| Sync CLI (`witcontent`) | `wit_pytools/payloadtools` (included in ARR as `make publish`) |
 | Deployment | `wit.docker_apps` (Ansible) |
 | This documentation | `docs/` — see [setup](./setup.md) to run it locally |
 

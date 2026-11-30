@@ -22,7 +22,7 @@ type Props = {
   searchParams: Promise<{
     applied?: string
     from?: string
-    hide?: string | string[]
+    tags?: string | string[]
     page?: string
     [key: string]: string | string[] | undefined
   }>
@@ -92,7 +92,7 @@ export async function generateMetadata({ params }: Props) {
 export default async function SitePage({ params, searchParams }: Props) {
   const { path = [] } = await params
   const query = await searchParams
-  const { applied, from, hide, page } = query
+  const { applied, from, page, tags } = query
   const draft = await getRequestDraft()
 
   if (isLangBlogPath(path)) {
@@ -100,7 +100,7 @@ export default async function SitePage({ params, searchParams }: Props) {
       <LangBlog
           draft={draft}
           from={from}
-          hide={hide}
+          tags={tags}
           page={page}
           segments={path}
         />

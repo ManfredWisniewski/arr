@@ -3,7 +3,6 @@ import React from 'react'
 
 import { DraftBanner } from '@/components/draft-banner'
 import {
-  DEFAULT_EXCLUDED_TAGS,
   getAgent,
   getAgentMap,
   getIntroPage,
@@ -12,8 +11,8 @@ import {
   getPostsPage,
   getTags,
   getTaxonomyTerm,
-  parseHideParam,
   parsePageParam,
+  parseTagsParam,
 } from '@/lib/blog'
 import { blogAlternates, docAlternates } from '@/lib/seo'
 
@@ -113,13 +112,13 @@ export async function langBlogMetadata(segments: string[], draft: boolean) {
 export async function LangBlog({
   draft,
   from,
-  hide,
+  tags: selectedTags,
   page,
   segments,
 }: {
   draft: boolean
   from?: string
-  hide?: string | string[]
+  tags?: string | string[]
   page?: string
   segments: string[]
 }) {
@@ -128,13 +127,13 @@ export async function LangBlog({
   const current = parsePageParam(page)
 
   if (!rest.length) {
-    const inactive = parseHideParam(hide) ?? DEFAULT_EXCLUDED_TAGS
+    const selected = parseTagsParam(selectedTags)
     const [tags, intro, result] = await Promise.all([
       getTags(base, draft),
       getIntroPage(base, draft),
       getPostsPage({
         draft,
-        excludeTags: inactive,
+        includeTags: selected,
         page: current,
         pathPrefix: base,
       }),
@@ -149,7 +148,7 @@ export async function LangBlog({
         basePath={base}
         current={result.page ?? current}
         emptyLabel={EMPTY_LABEL}
-        filter={{ inactive, tags }}
+        filter={{ selected, tags }}
         intro={intro}
         linkLabel={LINK_LABEL}
         posts={result.docs}

@@ -1,13 +1,12 @@
 import React from 'react'
 
 import {
-  DEFAULT_EXCLUDED_TAGS,
   getAgentMap,
   getIntroPage,
   getPostsPage,
   getTags,
-  parseHideParam,
   parsePageParam,
+  parseTagsParam,
 } from '@/lib/blog'
 import { getRequestDraft } from '@/lib/review'
 import { blogAlternates } from '@/lib/seo'
@@ -15,7 +14,7 @@ import { blogAlternates } from '@/lib/seo'
 import { BlogIndexView } from './views'
 
 type Props = {
-  searchParams: Promise<{ hide?: string | string[]; page?: string }>
+  searchParams: Promise<{ page?: string; tags?: string | string[] }>
 }
 
 export async function generateMetadata() {
@@ -35,15 +34,15 @@ export async function generateMetadata() {
 
 export default async function BlogIndex({ searchParams }: Props) {
   const draft = await getRequestDraft()
-  const { hide, page } = await searchParams
+  const { page, tags: selectedTags } = await searchParams
   const current = parsePageParam(page)
-  const inactive = parseHideParam(hide) ?? DEFAULT_EXCLUDED_TAGS
+  const selected = parseTagsParam(selectedTags)
   const [tags, intro, result] = await Promise.all([
     getTags('/blog', draft),
     getIntroPage('/blog', draft),
     getPostsPage({
       draft: draft,
-      excludeTags: inactive,
+      includeTags: selected,
       page: current,
       pathPrefix: '/blog',
     }),
@@ -58,7 +57,7 @@ export default async function BlogIndex({ searchParams }: Props) {
       agents={agents}
       basePath="/blog"
       current={result.page ?? current}
-      filter={{ inactive, tags }}
+      filter={{ selected, tags }}
       intro={intro}
       posts={result.docs}
       totalPages={result.totalPages}

@@ -1,10 +1,10 @@
 ---
 template: default
-meta_title: arr Demo
+meta_title: ARR Demo
 meta_description: "Demo-Inhalte für die arr-Payload-Plattform — Beiträge über die Read-Model-Pipeline und das biti-Designsystem."
 ---
 
-# arr Demo
+# ARR Demo
 
 Eine Demo-Site, die in die arr-Payload-Plattform gepusht wurde. Alle
 Inhalte hier sind Attrappen im w1t.org-Format — gleiche Struktur,

@@ -1,7 +1,7 @@
 ---
 template: styleguide
-meta_title: Styleguide — arr Demo
-meta_description: Lebender Styleguide der arr-Demo-Site — Farbtokens, Typografie und Komponenten, gerendert im eigenen Theme der Site.
+meta_title: Styleguide — ARR Demo
+meta_description: Lebender Styleguide der ARR-Demo-Site — Farbtokens, Typografie und Komponenten, gerendert im eigenen Theme der Site.
 ---
 
 # Styleguide

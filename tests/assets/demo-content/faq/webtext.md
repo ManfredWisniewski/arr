@@ -1,7 +1,7 @@
 ---
 template: default
-meta_title: FAQ — arr Demo
-meta_description: Frequently asked questions about the arr demo site and its mockup content.
+meta_title: FAQ — ARR Demo
+meta_description: Frequently asked questions about the ARR demo site and its mockup content.
 ---
 
 # FAQ

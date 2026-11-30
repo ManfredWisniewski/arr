@@ -20,12 +20,13 @@ de/...                      → German mirrors under `/de/...`
 
 ## Conventions
 
-- **Images are hotlinked** to `https://w1t.org/media/…` — nothing is
-  duplicated into this repository. Inline markdown images render
-  directly; `avatar`/`logo` fields reference media `sourcePath`s and
-  resolve through the media collection (initials fallback when a media
-  doc is absent).
-- **The WIT theme fonts are included** in `assets/fonts/` and uploaded
+- **Content images are hotlinked** to `https://w1t.org/media/…` — no
+  content images are duplicated into this repository. Inline markdown
+  images render directly; `avatar` fields reference media `sourcePath`s
+  and resolve through the media collection (initials fallback when a
+  media doc is absent). The ARR logo and favicon are local branding
+  assets under `assets/branding/`.
+- **The demo theme fonts are included** in `assets/fonts/` and uploaded
   into the local media collection during the push. The theme CSS
   references those uploaded files; no runtime dependency on an external
   font host.

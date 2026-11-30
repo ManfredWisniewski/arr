@@ -1,7 +1,7 @@
 ---
 template: default
-meta_title: FAQ — arr Demo
-meta_description: Häufige Fragen zur arr-Demo-Site und ihren Attrappen-Inhalten.
+meta_title: FAQ — ARR Demo
+meta_description: Häufige Fragen zur ARR-Demo-Site und ihren Attrappen-Inhalten.
 ---
 
 # FAQ

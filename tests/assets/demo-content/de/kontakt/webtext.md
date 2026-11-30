@@ -1,7 +1,7 @@
 ---
 template: contact
-meta_title: Kontakt — arr Demo
-meta_description: Kontaktseite der arr-Demo-Site.
+meta_title: Kontakt — ARR Demo
+meta_description: Kontaktseite der ARR-Demo-Site.
 ---
 
 # Kontakt

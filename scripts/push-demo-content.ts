@@ -13,8 +13,9 @@ import config from '../src/payload.config'
 // review). Mirrors the .arrcontent.yml routing: `blog/**` and
 // `*/blog/**` go to posts, everything else to pages; `+structure/*.yml`
 // become structure docs; `site.yml` updates the theme global.
-// Images are fetched from their hotlinked URLs at push time and uploaded
-// to the media collection — nothing binary lives in the repo.
+// Content images are fetched from their hotlinked URLs at push time and
+// uploaded to the media collection; ARR branding assets are read from
+// the demo content tree.
 
 const ROOT = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -123,6 +124,47 @@ async function ensureMedia(url: string): Promise<number> {
     file: { data: buffer, mimetype, name, size: buffer.length },
   })
   mediaIds.set(url, doc.id as number)
+  return doc.id as number
+}
+
+async function ensureLocalMedia(relativePath: string, alt: string): Promise<number> {
+  const sourcePath = relativePath.split(path.sep).join('/')
+  const cached = mediaIds.get(sourcePath)
+  if (cached) {
+    return cached
+  }
+  const filePath = path.resolve(ROOT, relativePath)
+  const insideRoot = path.relative(ROOT, filePath)
+  if (insideRoot.startsWith('..') || path.isAbsolute(insideRoot)) {
+    throw new Error(`site.yml media path escapes the content root: ${relativePath}`)
+  }
+  const existing = await payload.find({
+    collection: 'media',
+    limit: 1,
+    where: { sourcePath: { equals: sourcePath } },
+  })
+  if (existing.docs[0]) {
+    if (existing.docs[0].alt !== alt) {
+      await payload.update({
+        collection: 'media',
+        id: existing.docs[0].id,
+        data: { alt },
+      })
+    }
+    mediaIds.set(sourcePath, existing.docs[0].id as number)
+    return existing.docs[0].id as number
+  }
+  const buffer = readFileSync(filePath)
+  const name = path.basename(filePath)
+  const mimetype = path.extname(name).toLowerCase() === '.svg'
+    ? 'image/svg+xml'
+    : 'application/octet-stream'
+  const doc = await payload.create({
+    collection: 'media',
+    data: { alt, sourcePath, sourceRepo: SOURCE_REPO },
+    file: { data: buffer, mimetype, name, size: buffer.length },
+  })
+  mediaIds.set(sourcePath, doc.id as number)
   return doc.id as number
 }
 
@@ -288,25 +330,27 @@ for (const name of readdirSync(fontDirectory)) {
   )
 }
 const cssLight = readFileSync(
-  path.join(REPO_ROOT, 'biti/tokens/build/css/wit-light.css'),
+  path.join(REPO_ROOT, 'biti/tokens/build/css/arr-light.css'),
   'utf8',
 )
 const cssDark = readFileSync(
-  path.join(REPO_ROOT, 'biti/tokens/build/css/wit-dark.css'),
+  path.join(REPO_ROOT, 'biti/tokens/build/css/arr-dark.css'),
   'utf8',
 )
-// the wit token build already carries the demo typography (Plex Sans
-// body, Plex Serif paragraphs); only the uploaded font-face rules are
-// appended here
+// the arr token build already carries the demo typography; only the
+// uploaded font-face rules are appended here
 const theme: Record<string, unknown> = {
   cssDark,
   cssLight: `${cssLight}\n${fontRules.join('\n')}`,
   meta: { siteName: site.site_name, lang: site.lang },
 }
 for (const field of ['logo', 'favicon'] as const) {
-  const url = str(site[field])
-  if (url?.startsWith('https://')) {
-    theme[field] = await ensureMedia(url)
+  const value = str(site[field])
+  const alt = str(site[`${field}_alt`]) ?? str(site.site_name) ?? 'ARR Demo'
+  if (value?.startsWith('https://')) {
+    theme[field] = await ensureMedia(value)
+  } else if (value) {
+    theme[field] = await ensureLocalMedia(value, alt)
   }
 }
 await payload.updateGlobal({ slug: 'theme', data: theme, draft: false })

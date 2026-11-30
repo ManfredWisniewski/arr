@@ -208,6 +208,17 @@ types:  npx payload generate:types && npx tsc
   draft→publish lifecycle, sitemap-resubmit and preview hooks wired.
   (SC-006)
 
+### A28 Blog tag filter
+
+- `/blog` and `/<lang>/blog` without a `tags` query render all published
+  posts, including `daily`/`diary`/`update` posts, with every tag pill
+  inactive.
+- `?tags=a,b` renders only posts carrying at least one selected tag; the
+  selected pills are active and pagination keeps the `tags` query.
+- The first filter row shows as many tag pills as fit in the available
+  width. When the next pill would wrap, it is omitted from the row and a
+  `+` pill is rendered instead; opening `+` reveals the remaining pills.
+
 ## Not tested
 
 - REST-level publish denial by the bot key — covered by the `beforeChange`

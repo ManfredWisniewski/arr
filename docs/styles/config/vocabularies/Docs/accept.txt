@@ -8,3 +8,7 @@ idempotency
 richText
 biti
 wit_pytools
+browsable
+[Ss]tyleguide
+vhost
+workdir

@@ -17,22 +17,21 @@ import { AuthorLine } from '@/components/molecules/author-line'
 import { Figure } from '@/components/molecules/figure'
 import { Pagination } from '@/components/molecules/pagination'
 import { Pill } from '@/components/molecules/pill'
-import { FilterBar } from '@/components/organisms/filter-bar'
 import { PostList } from '@/components/organisms/post-list'
 import { SlideDeck } from '@/components/organisms/slide-deck'
+
+import { BlogTagFilter } from './tag-filter.client'
 
 // Shared bodies for the /blog routes — the English tree (this folder) and
 // localized trees served through [[...path]] (/<lang>/blog/…) render the
 // same markup with a different basePath/emptyLabel.
 
 // Tag filter state for the index: `tags` lists every tag in the tree
-// ranked by post count, `inactive` the hidden ones (?hide=…).
+// ranked by post count, `selected` the active filter tags (?tags=...).
 export type BlogFilter = {
   tags: string[]
-  inactive: string[]
+  selected: string[]
 }
-
-const TOP_TAGS = 8
 
 export const BlogIndexView = ({
   agents,
@@ -62,55 +61,24 @@ export const BlogIndexView = ({
     if (p > 1) {
       params.set('page', String(p))
     }
-    if (filter) {
-      params.set('hide', filter.inactive.join(','))
+    if (filter?.selected.length) {
+      params.set('tags', filter.selected.join(','))
     }
     const qs = params.toString()
     return qs ? `${basePath}?${qs}` : basePath
   }
-  const tagPill = (tag: string) => {
-    const active = !filter?.inactive.includes(tag)
-    const inactive = active
-      ? [...(filter?.inactive ?? []), tag]
-      : (filter?.inactive ?? []).filter((t) => t !== tag)
-    return (
-      <Pill
-        active={active}
-        href={`${basePath}?hide=${inactive.join(',')}`}
-        key={tag}
-      >
-        {tag}
-      </Pill>
-    )
-  }
-  // fixed tag order (ranked by post count): the top 8 sit in the first
-  // row, "+" expands the rest — toggling only flips a pill's active
-  // state in place, positions never change
-  const visible = filter?.tags.slice(0, TOP_TAGS) ?? []
-  const more = filter?.tags.slice(TOP_TAGS) ?? []
   return (
     <article className="page blog-index">
       {intro?.content ? (
         <RichText converters={jsxConverters} data={intro.content} />
       ) : null}
       {filter?.tags.length ? (
-        <FilterBar className="blog-filter">
-          {visible.map(tagPill)}
-          {more.length ? (
-            <>
-              <details className="filter-more">
-                <summary className="pill" />
-              </details>
-              <span className="filter-more-list">
-                {more.map(tagPill)}
-                <span aria-hidden="true" className="filter-more-sep">
-                  •
-                </span>
-                <Pill href={basePath}>reset</Pill>
-              </span>
-            </>
-          ) : null}
-        </FilterBar>
+        <BlogTagFilter
+          basePath={basePath}
+          key={`${basePath}:${filter.tags.join(',')}`}
+          selected={filter.selected}
+          tags={filter.tags}
+        />
       ) : null}
       {posts.length ? (
         <PostList agents={agents} linkLabel={linkLabel} posts={posts} />

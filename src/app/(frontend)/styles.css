@@ -115,6 +115,19 @@ hr {
   color: var(--component-text-component-text-light-fixed, #fff);
 }
 
+/* measurement host for the responsive blog filter overflow; contents are
+   laid out enough to measure but never visible or clickable */
+.blog-filter-wrap {
+  position: relative;
+}
+
+.filter-measure {
+  pointer-events: none;
+  position: absolute;
+  visibility: hidden;
+  white-space: nowrap;
+}
+
 /* "more" pill in the blog index filter — the <details> only carries the
    +/− summary pill so it never reflows; the expanded list is a sibling
    toggled via :has([open]) */

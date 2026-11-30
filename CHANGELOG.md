@@ -10,6 +10,14 @@ release.
 
 ## Unreleased
 
+### Changed
+
+- Blog index tag filters are inclusive opt-in filters: no tags are hidden
+  by default, all pills start inactive, and selecting one or more tags
+  narrows the list to matching posts. The first filter row is measured
+  responsively; tags that would wrap collapse behind the `+` control
+  instead of a fixed top-eight cutoff.
+
 ## [0.39.0] - 2026-11-29
 
 ### Added

@@ -10,6 +10,8 @@ release.
 
 ## Unreleased
 
+## [0.40.0] - 2026-11-30
+
 ### Changed
 
 - Blog index tag filters are inclusive opt-in filters: no tags are hidden

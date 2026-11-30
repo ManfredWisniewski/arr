@@ -10,6 +10,8 @@ release.
 
 ## Unreleased
 
+## [0.39.0] - 2026-11-29
+
 ### Added
 
 - Docs landing page (`/docs`) shows the arr version it shipped with, read

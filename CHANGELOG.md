@@ -10,6 +10,8 @@ release.
 
 ## Unreleased
 
+## [0.42.0] - 2026-12-04
+
 ### Added
 
 - Draft previews for pages, posts and jobs highlight word-level insertions

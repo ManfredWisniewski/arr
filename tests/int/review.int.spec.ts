@@ -3,6 +3,7 @@ import { getPayload, type Payload } from 'payload'
 import config from '@/payload.config'
 
 import { POST } from '@/app/(frontend)/publish/route'
+import { withPublishedWordDiff } from '@/lib/preview-diff'
 import {
   docViewPath,
   getPendingDocs,
@@ -134,6 +135,58 @@ describe('preview-confirm', () => {
         (doc) => doc.collection === 'pages' && doc.id === draftPage.id,
       )?.viewPath,
     ).toBe('/review-draft')
+  })
+
+  it('annotates a draft against the published version and leaves identical drafts unmarked', async () => {
+    const page = await createPage(
+      'review-word-diff',
+      true,
+      '# Same\n\nAlpha old omega.',
+    )
+    pageIds.push(page.id)
+    await payload.update({
+      collection: 'pages',
+      data: { markdownRaw: '# Same\n\nAlpha new omega.' },
+      draft: true,
+      id: page.id,
+    })
+
+    const draft = await payload.findByID({
+      collection: 'pages',
+      draft: true,
+      id: page.id,
+    })
+    expect(draft._status).toBe('draft')
+    const preview = await withPublishedWordDiff('pages', draft, ['content'])
+    const serialized = JSON.stringify(preview.content)
+    expect(serialized).toContain('"state":"added","text":"new"')
+    expect(serialized).toContain('"state":"removed","text":"old"')
+
+    const clean = await createPage(
+      'review-word-diff-clean',
+      true,
+      '# Same\n\nAlpha omega.',
+    )
+    pageIds.push(clean.id)
+    await payload.update({
+      collection: 'pages',
+      data: { markdownRaw: '# Same\n\nAlpha omega.' },
+      draft: true,
+      id: clean.id,
+    })
+    const cleanDraft = await payload.findByID({
+      collection: 'pages',
+      draft: true,
+      id: clean.id,
+    })
+    const cleanPreview = await withPublishedWordDiff(
+      'pages',
+      cleanDraft,
+      ['content'],
+    )
+    expect(JSON.stringify(cleanPreview.content)).not.toContain(
+      'diffSegments',
+    )
   })
 
   it('resolves docViewPath per collection', () => {

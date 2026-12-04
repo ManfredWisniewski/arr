@@ -297,6 +297,14 @@ hr {
   font-size: var(--font-size-sm, 0.875rem);
 }
 
+ins {
+  background: rgb(22 163 74 / 22%);
+}
+
+del {
+  background: rgb(220 38 38 / 18%);
+}
+
 /* draft-review banner — floats above content for editors on draft pages */
 .draft-banner {
   position: fixed;

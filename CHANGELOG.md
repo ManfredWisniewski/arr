@@ -10,6 +10,12 @@ release.
 
 ## Unreleased
 
+### Added
+
+- Draft previews for pages, posts and jobs highlight word-level insertions
+  and deletions against the last published version with inline `ins`/`del`
+  markup.
+
 ## [0.41.0] - 2026-11-30
 
 ## [0.40.0] - 2026-11-30

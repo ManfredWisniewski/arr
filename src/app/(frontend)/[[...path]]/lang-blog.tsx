@@ -14,6 +14,7 @@ import {
   parsePageParam,
   parseTagsParam,
 } from '@/lib/blog'
+import { withPublishedWordDiff } from '@/lib/preview-diff'
 import { blogAlternates, docAlternates } from '@/lib/seo'
 
 import { TaxonomyArchive } from '../blog/taxonomy-archive'
@@ -228,13 +229,16 @@ export async function LangBlog({
       notFound()
     }
     const agent = doc.author ? await getAgent(doc.author, draft) : undefined
-    const avatarUrl = await getMediaUrl(agent?.avatar, draft)
+    const [avatarUrl, previewDoc] = await Promise.all([
+      getMediaUrl(agent?.avatar, draft),
+      withPublishedWordDiff('posts', doc, ['content']),
+    ])
     return (
       <>
         <PostArticle
           agent={agent}
           avatarUrl={avatarUrl}
-          doc={doc}
+          doc={previewDoc}
         />
         <DraftBanner collection="posts" doc={doc} from={from} />
       </>

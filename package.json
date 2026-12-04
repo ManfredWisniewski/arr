@@ -1,6 +1,6 @@
 {
   "name": "arr",
-  "version": "0.41.0",
+  "version": "0.42.0",
   "description": "Payload CMS application image for witconsult.de, deployed via wit.docker_apps",
   "license": "MIT",
   "type": "module",
@@ -26,6 +26,7 @@
     "@payloadcms/richtext-lexical": "3.90.2",
     "@payloadcms/ui": "3.90.2",
     "cross-env": "^7.0.3",
+    "diff": "^9.0.0",
     "dotenv": "16.4.7",
     "graphql": "^16.8.1",
     "mermaid": "^12.2.0",

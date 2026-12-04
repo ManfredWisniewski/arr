@@ -4,6 +4,7 @@ import type {
   SerializedBlockNode,
   SerializedHeadingNode,
   SerializedLinkNode,
+  SerializedTextNode,
   SerializedUploadNode,
 } from '@payloadcms/richtext-lexical'
 import type {
@@ -26,6 +27,64 @@ import { getLinkPreview } from '@/lib/linkPreview'
 // stamped by the markdownToContent hook — see lib/markdownAttributes.ts);
 // rendered as the element id so /path#id fragment links can target it.
 const HEADING_TAGS = new Set(['h1', 'h2', 'h3', 'h4', 'h5', 'h6'])
+
+const FORMAT_BOLD = 1
+const FORMAT_ITALIC = 1 << 1
+const FORMAT_STRIKETHROUGH = 1 << 2
+const FORMAT_UNDERLINE = 1 << 3
+const FORMAT_CODE = 1 << 4
+const FORMAT_SUBSCRIPT = 1 << 5
+const FORMAT_SUPERSCRIPT = 1 << 6
+
+type DiffTextNode = SerializedTextNode & {
+  diffSegments?: { state?: 'added' | 'removed'; text: string }[]
+}
+
+const applyTextFormat = (format: number, content: React.ReactNode) => {
+  let text = content
+  if (format & FORMAT_BOLD) {
+    text = <strong>{text}</strong>
+  }
+  if (format & FORMAT_ITALIC) {
+    text = <em>{text}</em>
+  }
+  if (format & FORMAT_STRIKETHROUGH) {
+    text = <span style={{ textDecoration: 'line-through' }}>{text}</span>
+  }
+  if (format & FORMAT_UNDERLINE) {
+    text = <span style={{ textDecoration: 'underline' }}>{text}</span>
+  }
+  if (format & FORMAT_CODE) {
+    text = <code>{text}</code>
+  }
+  if (format & FORMAT_SUBSCRIPT) {
+    text = <sub>{text}</sub>
+  }
+  if (format & FORMAT_SUPERSCRIPT) {
+    text = <sup>{text}</sup>
+  }
+  return text
+}
+
+const text = ({ node }: JSXConverterArgs<SerializedTextNode>) => {
+  const segments = (node as DiffTextNode).diffSegments
+  const content = Array.isArray(segments) ? (
+    <>
+      {segments.map((segment, index) =>
+        segment.state === 'added' ? (
+          <ins key={index}>{segment.text}</ins>
+        ) : segment.state === 'removed' ? (
+          <del key={index}>{segment.text}</del>
+        ) : (
+          <React.Fragment key={index}>{segment.text}</React.Fragment>
+        ),
+      )}
+    </>
+  ) : (
+    node.text
+  )
+  return applyTextFormat(node.format, content)
+}
 
 const heading = ({
   node,
@@ -167,6 +226,7 @@ export const jsxConverters: JSXConvertersFunction<DefaultNodeTypes> = ({
 }) => ({
   ...defaultConverters,
   heading,
+  text,
   upload,
   autolink: link,
   link,

@@ -219,6 +219,14 @@ types:  npx payload generate:types && npx tsc
   width. When the next pill would wrap, it is omitted from the row and a
   `+` pill is rendered instead; opening `+` reveals the remaining pills.
 
+### A29 Preview word diff
+
+- An editor previewing a draft page, post or job sees word-level changes since
+  the last published version inline: added words use insertion markup, removed
+  words use deletion markup, and unchanged words/punctuation render unmarked.
+- A draft identical to its published version, a published document, and
+  anonymous page HTML contain no diff markup.
+
 ## Not tested
 
 - REST-level publish denial by the bot key — covered by the `beforeChange`

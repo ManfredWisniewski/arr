@@ -7,6 +7,7 @@ import {
   getMediaUrl,
   getPostByPath,
 } from '@/lib/blog'
+import { withPublishedWordDiff } from '@/lib/preview-diff'
 import { getRequestDraft } from '@/lib/review'
 import { docAlternates } from '@/lib/seo'
 
@@ -48,9 +49,10 @@ export default async function BlogPost({ params, searchParams }: Props) {
   const agent = doc.author ? await getAgent(doc.author, draft) : undefined
   const avatarUrl = await getMediaUrl(agent?.avatar, draft)
 
+  const previewDoc = await withPublishedWordDiff('posts', doc, ['content'])
   return (
     <>
-      <PostArticle agent={agent} avatarUrl={avatarUrl} doc={doc} />
+      <PostArticle agent={agent} avatarUrl={avatarUrl} doc={previewDoc} />
       <DraftBanner collection="posts" doc={doc} from={from} />
     </>
   )

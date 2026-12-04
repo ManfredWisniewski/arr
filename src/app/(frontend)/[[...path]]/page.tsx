@@ -11,6 +11,7 @@ import { JobDetailTemplate } from '@/components/templates/job-detail'
 import { JobsListFallback } from '@/components/templates/jobs-list'
 import { renderTemplate } from '@/components/templates/registry'
 import { jsxConverters } from '@/lib/jsx-converters'
+import { withPublishedWordDiff } from '@/lib/preview-diff'
 import { getRequestDraft } from '@/lib/review'
 import { docAlternates } from '@/lib/seo'
 import { jobsPluginOptions } from '@/plugins/jobs'
@@ -126,17 +127,25 @@ export default async function SitePage({ params, searchParams }: Props) {
     if (!job) {
       notFound()
     }
+    const previewJob = await withPublishedWordDiff('jobs', job, [
+      'benefits',
+      'contacts',
+      'description',
+      'qualifications',
+      'responsibilities',
+    ])
     return (
       <>
-        <JobDetailTemplate applied={applied === '1'} job={job} />
+        <JobDetailTemplate applied={applied === '1'} job={previewJob} />
         <DraftBanner collection="jobs" doc={job} from={from} />
       </>
     )
   }
 
+  const previewDoc = await withPublishedWordDiff('pages', doc, ['content'])
   return (
     <>
-      {renderTemplate(doc, (data) =>
+      {renderTemplate(previewDoc, (data) =>
         data ? <RichText converters={jsxConverters} data={data} /> : null,
       query)}
       <DraftBanner collection="pages" doc={doc} from={from} />
